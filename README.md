@@ -1,64 +1,155 @@
-# השכרת ציוד לאירועים — MVP
+<div dir="rtl">
 
-Mobile-first Hebrew (RTL) web app for renting event equipment, with an admin panel for the owner.
-Built with **Next.js 15 + Supabase** (Postgres, Auth, Storage). UI style comes from the Stitch project
-"השכרת ציוד לאירועים" (design reference in `design/stitch/`).
+# השכרת ציוד לאירועים
 
-## Preview mode
+> 🇬🇧 [English version](README.en.md)
 
-Without `.env.local`, `npm run dev` runs in **preview mode**: the catalog, product pages and cart use sample data (`lib/demo.ts`) so the design can be reviewed. Sign-in, ordering, payment and the admin panel show a notice until the database is connected.
+אפליקציית ווב בעברית (RTL), מותאמת קודם כול לנייד, להשכרת ציוד לאירועים: כיסאות, שולחנות, דשא סינטטי, מפות, כיסויי כיסאות וקשתות מעבר.
+הלקוחות מזמינים בעצמם, משלמים אונליין, והעסק מספק את הציוד במשאית ואוסף אותו בסיום. בעל העסק מנהל הכול מממשק ניהול ייעודי.
 
-## Setup
+<p align="center">
+  <img src="design/stitch/home.png" alt="עיצוב דף הבית מ-Stitch" width="300">
+</p>
 
-1. Create a free project at [supabase.com](https://supabase.com).
-2. Copy `.env.example` to `.env.local` and fill in the values from the project's **Settings → API** and **Settings → Database**.
-3. Apply the database schema, either:
-   - `npx supabase db push --db-url "<SUPABASE_DB_URL>"` and then run `supabase/seed.sql` in the SQL editor, **or**
-   - paste the three files in `supabase/migrations/` (in order) and then `supabase/seed.sql` into the Supabase **SQL editor**.
-4. In Supabase **Authentication → URL configuration**, set the Site URL to your app URL (e.g. `http://localhost:3000`).
-5. `npm install` and then `npm run dev`. The app runs at http://localhost:3000.
-6. Register through the app, then make yourself the admin in the SQL editor:
+---
+
+## ✨ מה יש במערכת
+
+### צד הלקוח
+- **בחירת תאריכי השכרה** עם ספירת ימים חיה
+- **קטלוג לפי קטגוריות** עם זמינות אמיתית לתאריכים שנבחרו
+- **דף מוצר**: בחירת צבע, סוג או גודל, כמות, וחישוב מחיר מיידי
+- **סל הזמנה**: עדכון כמויות, התראה כשאין מספיק מלאי ותיקון בלחיצה
+- **קופה**: כתובת אספקה, בחירה של 1–12 תשלומים, מדיניות ביטולים ותשלום מאובטח
+- **אזור אישי**: ההזמנות שלי, סטטוס כל הזמנה, והזמנה חוזרת
+- פס התקדמות לשלבי ההזמנה, ועיצוב שחור-זהב אלגנטי שמתאים לנייד ולמחשב
+
+### ממשק הניהול (`/admin`)
+- **לוח בקרה**: הזמנות לפי סטטוס, אספקות ואיסופים קרובים, התראות מלאי נמוך
+- **הזמנות**: חיפוש וסינון, פרטי לקוח וכתובת, עדכון סטטוס והיסטוריית שינויים
+- **מוצרים וקטגוריות**: הוספה ועריכה, העלאת תמונות, צבעים וגדלים, מחירים, והסתרה מהקטלוג
+- **מלאי**: כמות כוללת, כמות מוקצית וכמות זמינה לכל תקופה
+- **לוח זמינות**: תצוגה חודשית לפי מוצר
+- **תשלומים והגדרות**: זמן שמירת מלאי, מספר תשלומים מרבי ומדיניות ביטולים
+
+---
+
+## 📐 כללים עסקיים
+
+| כלל | איך זה עובד |
+|---|---|
+| **ימי חיוב** | גם יום ההתחלה וגם יום הסיום נספרים. 1–3 בנובמבר = 3 ימים |
+| **חסימת מלאי** | הציוד חסום יום לפני ההשכרה ויום אחריה. 1–3 בנובמבר חוסם 31 באוקטובר – 4 בנובמבר |
+| **חישוב מחיר** | מחיר יומי × כמות × ימי חיוב. המחיר כולל הובלה, איסוף ומע״מ |
+| **זמינות** | מלאי כולל פחות השימוש ביום העמוס ביותר בתקופת החסימה |
+| **הזמנות מקבילות** | שני לקוחות לא יכולים לקבל את אותן יחידות. ההזמנה השנייה נדחית אם אין מספיק מלאי |
+| **שליחה כפולה** | לחיצה כפולה על "תשלום" יוצרת הזמנה אחת בלבד |
+| **מחיר נעול** | שינוי מחיר עתידי לא משנה הזמנות קיימות |
+| **שמירת מלאי בזמן תשלום** | הציוד נשמר ללקוח 15 דקות (ניתן לשינוי בהגדרות) |
+| **אישור הזמנה** | רק אחרי תשלום שאומת בשרת |
+| **הקטנת מלאי** | אי אפשר להקטין מלאי מתחת למה שכבר הוקצה להזמנות עתידיות |
+| **ביטול** | ביטול הזמנה משחרר את המלאי שלה |
+
+הכללים ממומשים בתוך מסד הנתונים, בקובץ `supabase/migrations/*_functions.sql`, כך שהם נאכפים גם כשכמה לקוחות מזמינים בו-זמנית.
+
+---
+
+## 🛠️ טכנולוגיות
+
+- **Next.js 15** (App Router, TypeScript, Server Actions)
+- **Supabase**: PostgreSQL, התחברות משתמשים, אחסון תמונות והרשאות ברמת שורה (RLS)
+- **Tailwind CSS 4** ופונטים Rubik ו-Frank Ruhl Libre
+- **Vitest** לבדיקות
+- העיצוב נבנה ב-**Google Stitch** (קובץ ייחוס ב-`design/stitch/`)
+
+---
+
+## 🚀 התקנה והרצה
+
+### תצוגה מקדימה, בלי מסד נתונים
+
+```bash
+npm install
+npm run dev
+```
+
+פתחו את http://localhost:3000. בלי קובץ `.env.local` האתר רץ ב**מצב תצוגה מקדימה** עם קטלוג לדוגמה, כדי שאפשר יהיה לראות את העיצוב. התחברות, הזמנה, תשלום וממשק הניהול יציגו הודעה עד לחיבור מסד הנתונים.
+
+### חיבור מלא
+
+1. צרו פרויקט חינמי ב-[supabase.com](https://supabase.com).
+2. העתיקו את `.env.example` ל-`.env.local` ומלאו את הערכים מ-**Settings → API** ומ-**Settings → Database**.
+3. הריצו ב-**SQL Editor** של Supabase, אחד אחרי השני ולפי הסדר:
+   - שלושת הקבצים בתיקייה `supabase/migrations/`
+   - את הקובץ `supabase/seed.sql` (קטלוג התחלתי)
+4. ב-**Authentication → URL Configuration** הגדירו את ה-Site URL לכתובת האתר, למשל `http://localhost:3000`.
+5. הריצו `npm run dev`, הירשמו דרך האתר, והפכו את עצמכם למנהלים ב-SQL Editor:
+
    ```sql
    update profiles set role = 'admin' where email = 'you@example.com';
    ```
-7. In the admin panel (`/admin`), set the real prices, stock, grass roll size, images and cancellation policy. Seed values are placeholders.
 
-## Tests
+6. בממשק הניהול (`/admin`) עדכנו את המחירים האמיתיים, המלאי, גודל גליל הדשא, התמונות ומדיניות הביטולים. הערכים ב-seed הם ערכים זמניים בלבד.
+
+> ⚠️ לעולם אל תעלו את `.env.local` לגיטהאב. הקובץ כבר מוחרג ב-`.gitignore`.
+
+---
+
+## 🧪 בדיקות
+
+```bash
+npm test          # בדיקות יחידה (מחירים ותאריכים) + בדיקות מסד נתונים
+npm run lint      # בדיקת טיפוסים (TypeScript)
+npm run build     # בניית גרסת production
+```
+
+בדיקות מסד הנתונים (`tests/db/`) רצות רק כשקיים `.env.local`. הן יוצרות קטגוריה, מוצר ומשתמשים לבדיקה ומוחקות אותם בסיום.
+הן בודקות בין השאר הזמנות מקבילות, חסימת יום לפני ואחרי, שליחה כפולה, נעילת מחיר, והרשאות לקוח מול מנהל.
+
+---
+
+## 📁 מבנה הפרויקט
 
 ```
-npm test          # unit tests (pricing/dates) + DB tests (DB tests skip without .env.local)
-npm run lint      # TypeScript type-check
-npm run build
+app/
+  (customer)/     דפי הלקוח: בית, קטלוג, מוצר, סל, קופה, אזור אישי
+  (auth)/         התחברות והרשמה
+  admin/          ממשק הניהול
+  actions/        פעולות שרת (סל, הזמנה, התחברות, ניהול)
+  api/payments/   קבלת תשובה מספק התשלום
+components/       רכיבי ממשק
+lib/
+  pricing.ts      חישובי מחיר ותאריכים
+  catalog.ts      קטלוג, זמינות וחישוב סל
+  payments/       ממשק לספק תשלום + ספק מדומה
+  demo.ts         נתונים לדוגמה למצב תצוגה מקדימה
+supabase/
+  migrations/     טבלאות, הרשאות ופונקציות לוגיקה עסקית
+  seed.sql        קטלוג התחלתי
+tests/            בדיקות
 ```
 
-The DB integration tests in `tests/db/` create their own test category, product and users in your Supabase project and delete them afterwards.
+---
 
-## Business rules (implemented in `supabase/migrations/*_functions.sql`)
+## 💳 תשלומים
 
-| Rule | Implementation |
-|---|---|
-| Billing days = end − start + 1 | `lib/pricing.ts`, `create_order_with_hold` |
-| Stock blocked 1 day before and 1 day after | `block_start/block_end` on orders and allocations |
-| Available = stock − peak daily usage in the block range | `get_availability` |
-| No overselling under concurrent orders | `create_order_with_hold` locks variant rows (`FOR UPDATE`) and re-checks |
-| Double-submit protection | `idempotency_key` unique per order |
-| Price snapshot | `order_items.unit_daily_price` |
-| Payment holds stock for N minutes (setting) | `hold_expires_at`; `confirm_payment` re-checks if the hold expired |
-| Order confirmed only after a verified payment | `confirm_payment` is callable only by the server (service role) |
-| Stock can't drop below future allocations | `set_variant_stock` |
-| Cancel releases stock | `admin_set_order_status` |
+כרגע המערכת משתמשת ב**ספק תשלום מדומה** לפיתוח ובדיקות (`lib/payments/mock.ts`).
+כדי לעבור לסליקה אמיתית, מממשים את הממשק `PaymentProvider` שב-`lib/payments/provider.ts` עבור ספק ישראלי (Tranzila, CardCom או Grow), עם דף התשלום המאובטח שלו.
+פרטי כרטיס אשראי אף פעם לא עוברים דרך השרת של האפליקציה.
 
-## Payments
+## ✉️ דוא״ל
 
-`lib/payments/mock.ts` is a **development stand-in** with an HMAC-signed callback. To go live, implement
-`PaymentProvider` (`lib/payments/provider.ts`) for the chosen Israeli provider (Tranzila / CardCom / Grow),
-using its hosted payment page and server callback, and return it from `getPaymentProvider()`. No card data touches the app server.
+אישורי הזמנה נשלחים דרך Resend כשמוגדרים `RESEND_API_KEY` ו-`EMAIL_FROM`. בלעדיהם הם נרשמים ביומן בלבד.
 
-## Email
+---
 
-Order confirmation emails are sent through Resend when `RESEND_API_KEY` and `EMAIL_FROM` are set; otherwise they are logged.
+## 📋 נקודות פתוחות מול בעל העסק
 
-## Still open with the business owner (spec §15)
+- מחירים ומלאי אמיתיים
+- גודל גליל הדשא
+- ספק סליקה ותנאי תשלומים
+- נוסח מדיניות ביטולים והחזרים
+- הפקת חשבוניות וקבלות
+- תיאום שעות אספקה ואיסוף (כרגע טלפונית)
 
-Real prices and stock, grass roll size, payment provider and terms, cancellation and refund policy wording,
-invoices and receipts, and delivery time slots (currently coordinated by phone).
+</div>
