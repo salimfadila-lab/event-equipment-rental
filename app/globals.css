@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+/* Design tokens taken from the Stitch design system "Elegant Black & Gold RTL" */
+@theme {
+  --color-bg: #fff8f3;
+  --color-surface: #ffffff;
+  --color-surface-low: #f9f2ed;
+  --color-surface-mid: #f3ede7;
+  --color-surface-high: #ede7e2;
+  --color-ink: #1d1b18;
+  --color-ink-soft: #4f4537;
+  --color-muted: #817565;
+  --color-line: #d3c4b1;
+  --color-gold: #b8892e;
+  --color-gold-deep: #7d5700;
+  --color-gold-soft: #ffdeaa;
+  --color-gold-tint: #fadbac;
+  --color-dark: #32302d;
+  --color-ok: #2e7d4f;
+  --color-ok-soft: #dcefe3;
+  --color-warn: #a86a00;
+  --color-warn-soft: #fdecc8;
+  --color-err: #ba1a1a;
+  --color-err-soft: #ffdad6;
+
+  --font-sans: var(--font-rubik), system-ui, sans-serif;
+  --radius-card: 0.75rem;
+}
+
+html {
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+@utility card {
+  @apply rounded-[var(--radius-card)] bg-surface shadow-[0_2px_12px_rgba(29,27,24,0.06)];
+}
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 font-medium transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-gold {
+  @apply btn bg-gold text-white shadow-[0_4px_14px_rgba(184,137,46,0.35)] hover:bg-gold-deep;
+}
+@utility btn-dark {
+  @apply btn bg-dark text-white hover:bg-ink;
+}
+@utility btn-ghost {
+  @apply btn border border-line bg-surface text-ink hover:bg-surface-low;
+}
+@utility field {
+  @apply w-full rounded-lg border border-line bg-surface-low px-3 py-2.5 text-ink outline-none focus:border-gold focus:ring-2 focus:ring-gold/25;
+}
+@utility label {
+  @apply mb-1 block text-sm font-medium text-ink-soft;
+}
+@utility chip {
+  @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium;
+}
+@utility eyebrow {
+  @apply text-xs font-medium tracking-wide text-gold-deep;
+}
