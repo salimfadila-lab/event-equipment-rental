@@ -72,3 +72,15 @@ export function todayIso(): string {
   // Israel local date
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jerusalem" }).format(new Date());
 }
+
+/** Compact Hebrew date range: "15–17 בדצמבר 2026", or "30 בנוב׳ – 2 בדצמ׳ 2026" across months. */
+export function formatRangeHe(start: string, end: string): string {
+  const [ys, ms, ds] = start.split("-").map(Number);
+  const [ye, me, de] = end.split("-").map(Number);
+  const month = (m: number, style: "long" | "short") =>
+    new Intl.DateTimeFormat("he-IL", { month: style, timeZone: "UTC" }).format(new Date(Date.UTC(2000, m - 1, 1)));
+  if (start === end) return `${ds} ב${month(ms, "long")} ${ys}`;
+  if (ys === ye && ms === me) return `${ds}–${de} ב${month(ms, "long")} ${ys}`;
+  if (ys === ye) return `${ds} ב${month(ms, "short")} – ${de} ב${month(me, "short")} ${ye}`;
+  return `${formatDateHe(start)} – ${formatDateHe(end)}`;
+}

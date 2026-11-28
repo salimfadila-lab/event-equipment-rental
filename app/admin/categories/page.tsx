@@ -39,7 +39,7 @@ export default async function AdminCategoriesPage() {
 
   return (
     <div className="max-w-5xl space-y-6">
-      <h1 className="text-2xl font-bold">קטגוריות</h1>
+      <h1 className="font-display text-3xl font-bold">קטגוריות</h1>
       <ul className="space-y-3">
         {categories.map((c) => (
           <li key={c.id} className="card flex items-start gap-3 p-3">
@@ -51,7 +51,7 @@ export default async function AdminCategoriesPage() {
         ))}
       </ul>
       <section className="card p-4">
-        <h2 className="mb-3 font-semibold">קטגוריה חדשה</h2>
+        <h2 className="mb-3 font-display text-lg font-bold">קטגוריה חדשה</h2>
         <AdminForm action={saveCategory} inline submitLabel="הוספה">
           <Fields />
         </AdminForm>

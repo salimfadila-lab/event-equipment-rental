@@ -3,6 +3,9 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
+import { isDemo } from "@/lib/catalog";
+
+const DEMO_MSG = "מצב תצוגה מקדימה: התחברות והרשמה יפעלו לאחר חיבור מסד הנתונים.";
 
 export interface AuthState {
   error?: string;
@@ -15,6 +18,7 @@ function safeNext(v: FormDataEntryValue | null) {
 }
 
 export async function login(_prev: AuthState | undefined, form: FormData): Promise<AuthState> {
+  if (isDemo()) return { error: DEMO_MSG };
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword({
     email: String(form.get("email") ?? "").trim(),
@@ -38,6 +42,7 @@ export async function register(_prev: AuthState | undefined, form: FormData): Pr
   if (!full_name || !phone || !email) return { error: "יש למלא את כל השדות" };
   if (!/^0\d{1,2}-?\d{7}$/.test(phone.replace(/\s/g, ""))) return { error: "מספר טלפון לא תקין" };
   if (password.length < 8) return { error: "הסיסמה חייבת להכיל לפחות 8 תווים" };
+  if (isDemo()) return { error: DEMO_MSG };
 
   const supabase = await createClient();
   const site = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";

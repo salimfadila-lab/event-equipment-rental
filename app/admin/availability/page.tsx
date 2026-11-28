@@ -32,7 +32,7 @@ export default async function AvailabilityPage({ searchParams }: { searchParams:
 
   return (
     <div className="max-w-4xl space-y-4">
-      <h1 className="text-2xl font-bold">לוח זמינות</h1>
+      <h1 className="font-display text-3xl font-bold">לוח זמינות</h1>
       <form className="card flex flex-wrap items-end gap-3 p-4">
         <label className="min-w-64 flex-1">
           <span className="label">מוצר / וריאציה</span>

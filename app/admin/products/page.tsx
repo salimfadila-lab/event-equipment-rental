@@ -18,13 +18,13 @@ export default async function AdminProductsPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">מוצרים</h1>
+      <h1 className="font-display text-3xl font-bold">מוצרים</h1>
 
       {categories.map((c) => {
         const list = products.filter((p) => p.category_id === c.id);
         return (
           <section key={c.id} className="card p-4">
-            <h2 className="mb-3 font-semibold">
+            <h2 className="mb-3 font-display text-lg font-bold">
               {c.name} {!c.is_active && <span className="chip bg-surface-mid text-muted">מוסתרת</span>}
             </h2>
             {list.length === 0 ? (
@@ -53,7 +53,7 @@ export default async function AdminProductsPage() {
       })}
 
       <section className="card p-4">
-        <h2 className="mb-3 font-semibold">הוספת מוצר חדש</h2>
+        <h2 className="mb-3 font-display text-lg font-bold">הוספת מוצר חדש</h2>
         {categories.length === 0 ? (
           <p className="text-sm text-muted">
             יש ליצור קודם <Link href="/admin/categories" className="text-gold-deep">קטגוריה</Link>.

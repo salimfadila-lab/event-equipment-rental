@@ -1,72 +1,160 @@
 @import "tailwindcss";
 
-/* Design tokens taken from the Stitch design system "Elegant Black & Gold RTL" */
+/* ============================================================
+   Design system — "Elegant Black & Gold RTL" (Stitch project)
+   ============================================================ */
 @theme {
-  --color-bg: #fff8f3;
+  /* surfaces */
+  --color-bg: #fbf7f1;
   --color-surface: #ffffff;
-  --color-surface-low: #f9f2ed;
-  --color-surface-mid: #f3ede7;
-  --color-surface-high: #ede7e2;
+  --color-surface-low: #f8f2ea;
+  --color-surface-mid: #f1e9df;
+  --color-surface-high: #e9dfd2;
+  /* ink */
   --color-ink: #1d1b18;
   --color-ink-soft: #4f4537;
-  --color-muted: #817565;
-  --color-line: #d3c4b1;
+  --color-muted: #7d7263;
+  --color-line: #e2d5c3;
+  --color-line-strong: #cdb99d;
+  /* brand */
   --color-gold: #b8892e;
   --color-gold-deep: #7d5700;
-  --color-gold-soft: #ffdeaa;
-  --color-gold-tint: #fadbac;
-  --color-dark: #32302d;
+  --color-gold-bright: #d9ab52;
+  --color-gold-soft: #ffe7bd;
+  --color-gold-tint: #f8e3bf;
+  --color-dark: #24211d;
+  --color-dark-soft: #3a352f;
+  /* status */
   --color-ok: #2e7d4f;
-  --color-ok-soft: #dcefe3;
-  --color-warn: #a86a00;
-  --color-warn-soft: #fdecc8;
-  --color-err: #ba1a1a;
-  --color-err-soft: #ffdad6;
+  --color-ok-soft: #e1f1e6;
+  --color-warn: #9a6200;
+  --color-warn-soft: #fdefcf;
+  --color-err: #b3261e;
+  --color-err-soft: #fde3e0;
 
   --font-sans: var(--font-rubik), system-ui, sans-serif;
-  --radius-card: 0.75rem;
+  --font-display: var(--font-frank), var(--font-rubik), serif;
+
+  --radius-card: 1rem;
+  --shadow-soft: 0 1px 2px rgba(29, 27, 24, 0.04), 0 8px 24px rgba(29, 27, 24, 0.06);
+  --shadow-lift: 0 2px 4px rgba(29, 27, 24, 0.05), 0 16px 40px rgba(29, 27, 24, 0.1);
+  --shadow-gold: 0 6px 18px rgba(184, 137, 46, 0.35);
+
+  --animate-rise: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  --animate-shimmer: shimmer 1.4s linear infinite;
+  @keyframes shimmer {
+    from {
+      background-position: 200% 0;
+    }
+    to {
+      background-position: -200% 0;
+    }
+  }
 }
 
 html {
   background: var(--color-bg);
   color: var(--color-ink);
+  scroll-behavior: smooth;
 }
 
 body {
   font-family: var(--font-sans);
   -webkit-tap-highlight-color: transparent;
+  text-rendering: optimizeLegibility;
 }
 
 input,
 select,
-textarea {
+textarea,
+button {
   font: inherit;
 }
 
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--color-gold-soft);
+}
+
+/* native date inputs: keep the picker icon tinted and on the visual end */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0.55;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------------- utilities ---------------- */
+@utility font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
 @utility card {
-  @apply rounded-[var(--radius-card)] bg-surface shadow-[0_2px_12px_rgba(29,27,24,0.06)];
+  @apply rounded-[var(--radius-card)] border border-line/60 bg-surface shadow-[var(--shadow-soft)];
+}
+@utility card-hover {
+  @apply transition duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)];
 }
 @utility btn {
-  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 font-medium transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  @apply inline-flex min-h-12 select-none items-center justify-center gap-2 rounded-xl px-5 font-medium transition duration-150 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
 }
 @utility btn-gold {
-  @apply btn bg-gold text-white shadow-[0_4px_14px_rgba(184,137,46,0.35)] hover:bg-gold-deep;
+  @apply btn bg-gradient-to-l from-gold to-gold-bright text-white shadow-[var(--shadow-gold)] hover:from-gold-deep hover:to-gold;
 }
 @utility btn-dark {
   @apply btn bg-dark text-white hover:bg-ink;
 }
 @utility btn-ghost {
-  @apply btn border border-line bg-surface text-ink hover:bg-surface-low;
+  @apply btn border border-line bg-surface text-ink hover:border-line-strong hover:bg-surface-low;
+}
+@utility btn-sm {
+  @apply min-h-10 rounded-lg px-4 text-sm;
 }
 @utility field {
-  @apply w-full rounded-lg border border-line bg-surface-low px-3 py-2.5 text-ink outline-none focus:border-gold focus:ring-2 focus:ring-gold/25;
+  @apply min-h-12 w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-ink outline-none transition placeholder:text-muted/70 focus:border-gold focus:ring-4 focus:ring-gold/15;
 }
 @utility label {
-  @apply mb-1 block text-sm font-medium text-ink-soft;
+  @apply mb-1.5 block text-sm font-medium text-ink-soft;
 }
 @utility chip {
-  @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium;
+  @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium;
 }
 @utility eyebrow {
-  @apply text-xs font-medium tracking-wide text-gold-deep;
+  @apply text-xs font-semibold tracking-[0.08em] text-gold-deep;
+}
+@utility gold-rule {
+  @apply h-px bg-gradient-to-l from-transparent via-gold/50 to-transparent;
+}
+@utility skeleton {
+  background: linear-gradient(90deg, var(--color-surface-mid) 0%, var(--color-surface-low) 50%, var(--color-surface-mid) 100%);
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+  @apply rounded-lg;
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }

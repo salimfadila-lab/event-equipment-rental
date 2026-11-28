@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { readCart, writeCart } from "@/lib/cart";
 import { createClient } from "@/lib/supabase/server";
 import { getPaymentProvider } from "@/lib/payments/provider";
+import { isDemo } from "@/lib/catalog";
 
 export interface PlaceOrderState {
   error?: string;
@@ -42,6 +43,8 @@ export async function placeOrder(_prev: PlaceOrderState | undefined, form: FormD
   if (!fields.city || !fields.street || !fields.house_no) return { error: ERRORS.INVALID_ADDRESS, fields };
   if (form.get("accept_policy") !== "on") return { error: "יש לאשר את מדיניות הביטולים", fields };
   if (!/^[0-9a-f-]{36}$/i.test(key)) return { error: "פג תוקף הטופס. רעננו את העמוד.", fields };
+
+  if (isDemo()) return { error: "מצב תצוגה מקדימה: ההזמנה תפעל לאחר חיבור מסד הנתונים.", fields };
 
   const cart = await readCart();
   if (!cart.start || !cart.end || cart.items.length === 0) return { error: "הסל ריק או שחסרים תאריכים", fields };

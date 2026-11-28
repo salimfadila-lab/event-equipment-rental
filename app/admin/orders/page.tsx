@@ -43,7 +43,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-bold">הזמנות</h1>
+      <h1 className="font-display text-3xl font-bold">הזמנות</h1>
       <form className="card grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-5">
         <label className="lg:col-span-2">
           <span className="label">חיפוש (מס׳ הזמנה, שם, טלפון, דוא״ל)</span>

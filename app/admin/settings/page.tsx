@@ -9,7 +9,7 @@ export default async function SettingsPage() {
 
   return (
     <div className="max-w-2xl space-y-4">
-      <h1 className="text-2xl font-bold">הגדרות מערכת</h1>
+      <h1 className="font-display text-3xl font-bold">הגדרות מערכת</h1>
       <section className="card p-4">
         <AdminForm action={saveSettings}>
           <div className="grid gap-3 sm:grid-cols-3">

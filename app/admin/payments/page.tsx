@@ -26,7 +26,7 @@ export default async function PaymentsPage() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-bold">מעקב תשלומים</h1>
+      <h1 className="font-display text-3xl font-bold">מעקב תשלומים</h1>
       <div className="card inline-block p-4">
         <p className="text-sm text-muted">סה״כ תשלומים שאושרו (200 האחרונים)</p>
         <p className="text-2xl font-bold text-gold-deep">{formatILS(paidTotal)}</p>

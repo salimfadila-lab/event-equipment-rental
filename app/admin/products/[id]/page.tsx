@@ -26,7 +26,7 @@ export default async function AdminProductPage({ params }: { params: Promise<{ i
         <Link href="/admin/products" className="text-sm text-gold-deep">
           → מוצרים
         </Link>
-        <h1 className="text-2xl font-bold">{p.name}</h1>
+        <h1 className="font-display text-3xl font-bold">{p.name}</h1>
       </div>
 
       <section className="card p-4">

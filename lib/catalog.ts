@@ -4,13 +4,19 @@ import type { Category, Product, Variant } from "@/lib/types";
 import { effectivePrice, variantLabel } from "@/lib/types";
 import { billingDays, lineTotal } from "@/lib/pricing";
 import type { Cart } from "@/lib/cart";
+import { demoAllVariants, demoAvailable, demoCategories, demoProducts } from "@/lib/demo";
+
+/** True when no database is connected: screens use the preview catalog in lib/demo.ts. */
+export function isDemo() {
+  return !isConfigured();
+}
 
 export function isConfigured() {
   return Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
 }
 
 export async function getCategories(): Promise<Category[]> {
-  if (!isConfigured()) return [];
+  if (isDemo()) return demoCategories;
   const supabase = await createClient();
   const { data } = await supabase.from("categories").select("*").eq("is_active", true).order("sort");
   return (data ?? []) as Category[];
@@ -21,6 +27,10 @@ export interface ProductWithVariants extends Product {
 }
 
 export async function getCategoryWithProducts(slug: string) {
+  if (isDemo()) {
+    const category = demoCategories.find((c) => c.slug === slug);
+    return category ? { category, products: demoProducts.filter((p) => p.category_id === category.id) } : null;
+  }
   const supabase = await createClient();
   const { data: category } = await supabase.from("categories").select("*").eq("slug", slug).eq("is_active", true).single();
   if (!category) return null;
@@ -38,6 +48,10 @@ export async function getCategoryWithProducts(slug: string) {
 }
 
 export async function getProduct(id: string) {
+  if (isDemo()) {
+    const p = demoProducts.find((x) => x.id === id);
+    return p ? { ...p, category: demoCategories.find((c) => c.id === p.category_id)! } : null;
+  }
   const supabase = await createClient();
   const { data } = await supabase
     .from("products")
@@ -55,6 +69,10 @@ export async function getProduct(id: string) {
 export async function getAvailability(variantIds: string[], start: string, end: string): Promise<Map<string, number>> {
   const map = new Map<string, number>();
   if (!variantIds.length) return map;
+  if (isDemo()) {
+    variantIds.forEach((v) => map.set(v, demoAvailable(v)));
+    return map;
+  }
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("get_availability", {
     p_variant_ids: variantIds,
@@ -72,6 +90,7 @@ export interface QuoteLine {
   name: string;
   variant: string;
   imageUrl: string | null;
+  kind: string | null;
   unitLabel: string;
   qty: number;
   dailyPrice: number;
@@ -92,16 +111,20 @@ export interface Quote {
 /** Prices and availability for the cart, always computed server-side from current data. */
 export async function quoteCart(cart: Cart): Promise<Quote> {
   const days = cart.start && cart.end ? billingDays(cart.start, cart.end) : null;
-  if (!cart.items.length || !isConfigured()) {
+  if (!cart.items.length) {
     return { start: cart.start, end: cart.end, days, lines: [], total: 0, allAvailable: true };
   }
-  const supabase = await createClient();
   const ids = cart.items.map((i) => i.variantId);
-  const { data } = await supabase
-    .from("product_variants")
-    .select("*, product:products(*)")
-    .in("id", ids);
-  const rows = (data ?? []) as (Variant & { product: Product })[];
+  let rows: (Variant & { product: Product & { category?: { slug: string } | null } })[];
+  if (isDemo()) {
+    rows = demoAllVariants()
+      .filter((x) => ids.includes(x.v.id))
+      .map((x) => ({ ...x.v, product: { ...x.p, category: demoCategories.find((c) => c.id === x.p.category_id) ?? null } }));
+  } else {
+    const supabase = await createClient();
+    const { data } = await supabase.from("product_variants").select("*, product:products(*, category:categories(slug))").in("id", ids);
+    rows = (data ?? []) as typeof rows;
+  }
   const avail = cart.start && cart.end ? await getAvailability(ids, cart.start, cart.end) : null;
 
   const lines: QuoteLine[] = [];
@@ -116,6 +139,7 @@ export async function quoteCart(cart: Cart): Promise<Quote> {
       name: v.product.name,
       variant: variantLabel(v),
       imageUrl: v.image_url ?? v.product.image_url,
+      kind: v.product.category?.slug ?? null,
       unitLabel: v.product.unit_label,
       qty: item.qty,
       dailyPrice: price,

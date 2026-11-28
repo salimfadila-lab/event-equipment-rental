@@ -1,7 +1,9 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CheckIcon } from "@/components/icons";
 import { ProductPicker } from "@/components/ProductPicker";
 import { RentalStrip } from "@/components/RentalStrip";
-import { PageHeader, ProductImage } from "@/components/ui";
+import { Container, PageHeader, ProductImage } from "@/components/ui";
 import { readCart } from "@/lib/cart";
 import { getAvailability, getProduct } from "@/lib/catalog";
 import { billingDays } from "@/lib/pricing";
@@ -27,19 +29,36 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
   }));
 
   return (
-    <main className="pb-0">
-      <PageHeader title={product.name} back={`/catalog/${product.category.slug}`} />
-      <ProductImage src={product.image_url} alt={product.name} className="aspect-[4/3] w-full" />
-      <section className="px-4 pt-4">
-        <p className="eyebrow">{product.category.name}</p>
-        <h1 className="mt-1 text-2xl font-bold">{product.name}</h1>
-        {product.description && <p className="mt-2 text-ink-soft">{product.description}</p>}
-        {product.attributes?.roll_size && (
-          <p className="mt-1 text-sm text-muted">גודל גליל: {product.attributes.roll_size}</p>
-        )}
-      </section>
-      <RentalStrip start={cart.start} end={cart.end} returnTo={here} />
-      <ProductPicker variants={variants} days={days} unitLabel={product.unit_label} datesHref={`/dates?next=${encodeURIComponent(here)}`} />
+    <main>
+      <PageHeader title={product.name} subtitle={product.category.name} back={`/catalog/${product.category.slug}`} />
+      <Container className="grid gap-6 py-5 md:grid-cols-2 md:gap-10 md:py-8">
+        <div className="md:sticky md:top-36 md:self-start">
+          <ProductImage src={product.image_url} alt={product.name} kind={product.category.slug} className="aspect-[4/3] w-full rounded-[var(--radius-card)]" />
+          <ul className="mt-4 hidden gap-2 text-sm text-ink-soft md:grid">
+            {["הובלה, פריקה ואיסוף כלולים במחיר", "המחיר כולל מע״מ", "הציוד מגיע נקי ומוכן לשימוש"].map((t) => (
+              <li key={t} className="flex items-center gap-2">
+                <CheckIcon className="h-4 w-4 text-gold" /> {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <Link href={`/catalog/${product.category.slug}`} className="eyebrow hover:underline">
+            {product.category.name}
+          </Link>
+          <h1 className="mt-1 font-display text-3xl font-bold md:text-4xl">{product.name}</h1>
+          {product.description && <p className="mt-3 text-ink-soft">{product.description}</p>}
+          {product.attributes?.roll_size && (
+            <p className="mt-2 text-sm text-muted">
+              גודל גליל: <span className="font-medium text-ink">{product.attributes.roll_size}</span>
+            </p>
+          )}
+          <div className="gold-rule my-5" />
+          <RentalStrip start={cart.start} end={cart.end} returnTo={here} />
+          <ProductPicker variants={variants} days={days} unitLabel={product.unit_label} datesHref={`/dates?next=${encodeURIComponent(here)}`} />
+        </div>
+      </Container>
     </main>
   );
 }

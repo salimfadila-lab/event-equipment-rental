@@ -46,7 +46,7 @@ export default async function AdminDashboard() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">לוח בקרה</h1>
+      <h1 className="font-display text-3xl font-bold">לוח בקרה</h1>
 
       <section className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
         {CARDS.map((c, i) => (
@@ -59,11 +59,11 @@ export default async function AdminDashboard() {
 
       <div className="grid gap-6 xl:grid-cols-3">
         <section className="card p-4">
-          <h2 className="mb-3 font-semibold">אספקות ב-7 הימים הקרובים</h2>
+          <h2 className="mb-3 font-display text-lg font-bold">אספקות ב-7 הימים הקרובים</h2>
           <OrderMiniList orders={(deliveries ?? []) as AdminOrder[]} dateKey="start_date" empty="אין אספקות קרובות" />
         </section>
         <section className="card p-4">
-          <h2 className="mb-3 font-semibold">איסופים קרובים / באיחור</h2>
+          <h2 className="mb-3 font-display text-lg font-bold">איסופים קרובים / באיחור</h2>
           <OrderMiniList orders={(pickups ?? []) as AdminOrder[]} dateKey="end_date" empty="אין איסופים קרובים" />
         </section>
         <section className="card p-4">

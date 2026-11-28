@@ -29,7 +29,7 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
         <Link href="/admin/orders" className="text-sm text-gold-deep">
           → הזמנות
         </Link>
-        <h1 className="text-2xl font-bold">הזמנה #{o.order_number}</h1>
+        <h1 className="font-display text-3xl font-bold">הזמנה #{o.order_number}</h1>
         <OrderStatusChip status={o.order_status} />
         <PaymentStatusChip status={o.payment_status} />
       </div>

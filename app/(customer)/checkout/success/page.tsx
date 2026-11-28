@@ -3,21 +3,22 @@ import { notFound } from "next/navigation";
 import { CheckIcon } from "@/components/icons";
 import { formatDateHe, formatILS } from "@/lib/pricing";
 import { createClient } from "@/lib/supabase/server";
+import { isDemo } from "@/lib/catalog";
 
 export default async function SuccessPage({ searchParams }: { searchParams: Promise<{ order?: string }> }) {
   const { order: id } = await searchParams;
-  if (!id) notFound();
+  if (!id || isDemo()) notFound();
   const supabase = await createClient();
   const { data: order } = await supabase.from("orders").select("*").eq("id", id).single();
   if (!order || order.payment_status !== "paid") notFound();
 
   return (
-    <main className="p-4 pt-10">
-      <div className="card space-y-4 p-6 text-center">
+    <main className="mx-auto max-w-lg p-4 pt-10 md:pt-16">
+      <div className="card space-y-5 p-6 text-center md:p-10 animate-rise">
         <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-ok-soft text-ok">
           <CheckIcon className="h-9 w-9" />
         </span>
-        <h1 className="text-2xl font-bold">ההזמנה אושרה!</h1>
+        <h1 className="font-display text-3xl font-bold">ההזמנה אושרה!</h1>
         <p className="text-ink-soft">
           מספר הזמנה <b className="text-ink">#{order.order_number}</b>. אישור נשלח גם לדוא״ל שלכם.
         </p>

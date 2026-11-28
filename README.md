@@ -4,6 +4,10 @@ Mobile-first Hebrew (RTL) web app for renting event equipment, with an admin pan
 Built with **Next.js 15 + Supabase** (Postgres, Auth, Storage). UI style comes from the Stitch project
 "השכרת ציוד לאירועים" (design reference in `design/stitch/`).
 
+## Preview mode
+
+Without `.env.local`, `npm run dev` runs in **preview mode**: the catalog, product pages and cart use sample data (`lib/demo.ts`) so the design can be reviewed. Sign-in, ordering, payment and the admin panel show a notice until the database is connected.
+
 ## Setup
 
 1. Create a free project at [supabase.com](https://supabase.com).

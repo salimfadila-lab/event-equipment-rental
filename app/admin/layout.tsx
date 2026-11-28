@@ -3,8 +3,17 @@ import { redirect } from "next/navigation";
 import { AdminNav } from "@/components/admin/AdminNav";
 import { SparkIcon } from "@/components/icons";
 import { getSessionProfile } from "@/lib/supabase/server";
+import { isDemo } from "@/lib/catalog";
+import { EmptyState } from "@/components/ui";
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
+  if (isDemo()) {
+    return (
+      <main className="p-6">
+        <EmptyState title="ממשק הניהול עוד לא פעיל" text="ממשק הניהול יפעל לאחר חיבור מסד הנתונים והגדרת משתמש מנהל (ראו README)." action={<Link href="/" className="btn-gold">לאתר</Link>} />
+      </main>
+    );
+  }
   const { profile } = await getSessionProfile();
   if (profile?.role !== "admin") redirect("/login?next=/admin");
 

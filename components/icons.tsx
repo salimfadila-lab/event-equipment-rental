@@ -33,3 +33,4 @@ export const SettingsIcon = svg(<><circle cx="12" cy="12" r="3" /><path d="M19.4
 export const LayersIcon = svg(<><path d="m12 3 9 5-9 5-9-5z" /><path d="m3 13 9 5 9-5" /></>);
 export const CashIcon = svg(<><rect x="2" y="6" width="20" height="12" rx="2" /><circle cx="12" cy="12" r="2.5" /></>);
 export const LogoutIcon = svg(<><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10" /></>);
+export const LockIcon = svg(<><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></>);
