@@ -23,7 +23,7 @@ export function BottomNav({ cartCount }: { cartCount: number }) {
     href === "/" ? path === "/" : href === "/account" ? path === "/account" : path.startsWith(href);
 
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-line/70 bg-surface/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_20px_rgba(29,27,24,0.05)] backdrop-blur md:hidden" aria-label="ניווט ראשי">
+    <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-line/70 bg-surface/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_20px_rgba(15,27,45,0.05)] backdrop-blur md:hidden" aria-label="ניווט ראשי">
       <ul className="grid grid-cols-5">
         {items.map(({ href, label, Icon }) => {
           const active = isActive(href);

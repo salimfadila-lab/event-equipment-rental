@@ -82,7 +82,7 @@ export function CheckoutForm({
                 aria-checked={installments === n}
                 onClick={() => setInstallments(n)}
                 className={`rounded-xl border p-3 text-start transition ${
-                  installments === n ? "border-gold bg-gold-tint/50 shadow-[0_0_0_3px_rgba(184,137,46,0.15)]" : "border-line hover:border-line-strong"
+                  installments === n ? "border-gold bg-gold-tint/50 shadow-[0_0_0_3px_rgba(37,99,235,0.15)]" : "border-line hover:border-line-strong"
                 }`}
               >
                 <span className="block font-semibold">{n === 1 ? "תשלום אחד" : `${n} תשלומים`}</span>
@@ -121,7 +121,7 @@ export function CheckoutForm({
             {state.error}
           </p>
         )}
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line/70 bg-surface/95 px-4 pb-[calc(env(safe-area-inset-bottom)+12px)] pt-3 shadow-[0_-6px_24px_rgba(29,27,24,0.08)] backdrop-blur lg:static lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none">
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line/70 bg-surface/95 px-4 pb-[calc(env(safe-area-inset-bottom)+12px)] pt-3 shadow-[0_-6px_24px_rgba(15,27,45,0.08)] backdrop-blur lg:static lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none">
           <div className="flex items-center gap-3">
             <div className="shrink-0 lg:hidden">
               <p className="text-xs text-muted">{installments > 1 ? `${installments} תשלומים` : "לתשלום"}</p>

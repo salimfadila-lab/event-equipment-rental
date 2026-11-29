@@ -1,29 +1,29 @@
 @import "tailwindcss";
 
 /* ============================================================
-   Design system — "Elegant Black & Gold RTL" (Stitch project)
+   Design system — "Elegant Blue RTL" (gold-* tokens now hold the blue brand)
    ============================================================ */
 @theme {
   /* surfaces */
-  --color-bg: #fbf7f1;
+  --color-bg: #f5f8fd;
   --color-surface: #ffffff;
-  --color-surface-low: #f8f2ea;
-  --color-surface-mid: #f1e9df;
-  --color-surface-high: #e9dfd2;
+  --color-surface-low: #eef3fb;
+  --color-surface-mid: #e3ebf7;
+  --color-surface-high: #d5e0f1;
   /* ink */
-  --color-ink: #1d1b18;
-  --color-ink-soft: #4f4537;
-  --color-muted: #7d7263;
-  --color-line: #e2d5c3;
-  --color-line-strong: #cdb99d;
+  --color-ink: #0f1b2d;
+  --color-ink-soft: #34445c;
+  --color-muted: #66758c;
+  --color-line: #d6e0ee;
+  --color-line-strong: #b3c4dc;
   /* brand */
-  --color-gold: #b8892e;
-  --color-gold-deep: #7d5700;
-  --color-gold-bright: #d9ab52;
-  --color-gold-soft: #ffe7bd;
-  --color-gold-tint: #f8e3bf;
-  --color-dark: #24211d;
-  --color-dark-soft: #3a352f;
+  --color-gold: #2563eb;
+  --color-gold-deep: #1e40af;
+  --color-gold-bright: #3b82f6;
+  --color-gold-soft: #dbeafe;
+  --color-gold-tint: #e0ebff;
+  --color-dark: #0f1f3d;
+  --color-dark-soft: #1e3157;
   /* status */
   --color-ok: #2e7d4f;
   --color-ok-soft: #e1f1e6;
@@ -36,9 +36,9 @@
   --font-display: var(--font-frank), var(--font-rubik), serif;
 
   --radius-card: 1rem;
-  --shadow-soft: 0 1px 2px rgba(29, 27, 24, 0.04), 0 8px 24px rgba(29, 27, 24, 0.06);
-  --shadow-lift: 0 2px 4px rgba(29, 27, 24, 0.05), 0 16px 40px rgba(29, 27, 24, 0.1);
-  --shadow-gold: 0 6px 18px rgba(184, 137, 46, 0.35);
+  --shadow-soft: 0 1px 2px rgba(15, 27, 45, 0.04), 0 8px 24px rgba(15, 27, 45, 0.06);
+  --shadow-lift: 0 2px 4px rgba(15, 27, 45, 0.05), 0 16px 40px rgba(15, 27, 45, 0.1);
+  --shadow-gold: 0 6px 18px rgba(37, 99, 235, 0.35);
 
   --animate-rise: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   @keyframes rise {
