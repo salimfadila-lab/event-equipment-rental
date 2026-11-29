@@ -45,7 +45,7 @@ export default async function AvailabilityPage({ searchParams }: { searchParams:
           </select>
         </label>
         <input type="hidden" name="month" value={month} />
-        <button className="btn-gold min-h-10 text-sm">הצגה</button>
+        <button className="btn-brand min-h-10 text-sm">הצגה</button>
       </form>
 
       {selected && (
@@ -73,9 +73,9 @@ export default async function AvailabilityPage({ searchParams }: { searchParams:
             {days.map((d) => {
               const ratio = d.total_stock ? d.used / d.total_stock : 0;
               const tone =
-                d.used === 0 ? "bg-surface-low" : ratio >= 1 ? "bg-err-soft text-err" : ratio >= 0.7 ? "bg-warn-soft text-warn" : "bg-gold-tint/60";
+                d.used === 0 ? "bg-surface-low" : ratio >= 1 ? "bg-err-soft text-err" : ratio >= 0.7 ? "bg-warn-soft text-warn" : "bg-brand-tint/60";
               return (
-                <div key={d.day} className={`rounded-md p-1.5 ${tone} ${d.day === today ? "ring-2 ring-gold" : ""}`}>
+                <div key={d.day} className={`rounded-md p-1.5 ${tone} ${d.day === today ? "ring-2 ring-brand" : ""}`}>
                   <div className="font-semibold">{Number(d.day.slice(8))}</div>
                   <div>
                     {d.used}/{d.total_stock}

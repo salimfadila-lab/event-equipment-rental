@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 /* ============================================================
-   Design system — "Burgundy & Rose RTL" (branch: מאהר)
-   Token names keep "gold" = brand accent, "dark" = deep brand tone
+   Design system — burgundy & rose theme (layout and type from the Stitch project)
+   Change the brand palette here; components only use the token names.
    ============================================================ */
 @theme {
-  /* surfaces */
+  /* surfaces (warm, slightly rose-tinted) */
   --color-bg: #fbf6f5;
   --color-surface: #ffffff;
   --color-surface-low: #f8efee;
@@ -14,21 +14,21 @@
   /* ink */
   --color-ink: #231417;
   --color-ink-soft: #4e3439;
-  --color-muted: #7f6569;
+  --color-muted: #735a5e;
   --color-line: #ecd9da;
   --color-line-strong: #d6b5b9;
-  /* brand */
-  --color-gold: #8c2a41;
-  --color-gold-deep: #6a1a2e;
-  --color-gold-bright: #d9a0a8;
-  --color-gold-soft: #f8dfe3;
-  --color-gold-tint: #f3dadd;
+  /* brand (burgundy) — text on brand / brand-deep meets WCAG AA */
+  --color-brand: #8c2a41;
+  --color-brand-deep: #6a1a2e;
+  --color-brand-bright: #d9a0a8;
+  --color-brand-soft: #f8dfe3;
+  --color-brand-tint: #f3dadd;
   --color-dark: #2b1218;
   --color-dark-soft: #42242b;
   /* status */
-  --color-ok: #2e7d4f;
+  --color-ok: #236640;
   --color-ok-soft: #e1f1e6;
-  --color-warn: #9a6200;
+  --color-warn: #865300;
   --color-warn-soft: #fdefcf;
   --color-err: #b3261e;
   --color-err-soft: #fde3e0;
@@ -39,7 +39,7 @@
   --radius-card: 1rem;
   --shadow-soft: 0 1px 2px rgba(35, 20, 23, 0.04), 0 8px 24px rgba(35, 20, 23, 0.06);
   --shadow-lift: 0 2px 4px rgba(35, 20, 23, 0.05), 0 16px 40px rgba(35, 20, 23, 0.1);
-  --shadow-gold: 0 6px 18px rgba(140, 42, 65, 0.3);
+  --shadow-brand: 0 6px 18px rgba(140, 42, 65, 0.3);
 
   --animate-rise: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   @keyframes rise {
@@ -83,12 +83,12 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-gold);
+  outline: 2px solid var(--color-brand);
   outline-offset: 2px;
 }
 
 ::selection {
-  background: var(--color-gold-soft);
+  background: var(--color-brand-soft);
 }
 
 /* native date inputs: keep the picker icon tinted and on the visual end */
@@ -120,8 +120,8 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 @utility btn {
   @apply inline-flex min-h-12 select-none items-center justify-center gap-2 rounded-xl px-5 font-medium transition duration-150 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
 }
-@utility btn-gold {
-  @apply btn bg-gradient-to-l from-gold-deep to-gold text-white shadow-[var(--shadow-gold)] hover:from-dark-soft hover:to-gold-deep;
+@utility btn-brand {
+  @apply btn bg-gradient-to-l from-brand-deep to-brand text-white shadow-[var(--shadow-brand)] hover:from-dark hover:to-brand-deep;
 }
 @utility btn-dark {
   @apply btn bg-dark text-white hover:bg-ink;
@@ -133,7 +133,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   @apply min-h-10 rounded-lg px-4 text-sm;
 }
 @utility field {
-  @apply min-h-12 w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-ink outline-none transition placeholder:text-muted/70 focus:border-gold focus:ring-4 focus:ring-gold/15;
+  @apply min-h-12 w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-ink outline-none transition placeholder:text-muted/70 focus:border-brand focus:ring-4 focus:ring-brand/15;
 }
 @utility label {
   @apply mb-1.5 block text-sm font-medium text-ink-soft;
@@ -142,10 +142,10 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium;
 }
 @utility eyebrow {
-  @apply text-xs font-semibold tracking-[0.08em] text-gold-deep;
+  @apply text-xs font-semibold tracking-[0.08em] text-brand-deep;
 }
-@utility gold-rule {
-  @apply h-px bg-gradient-to-l from-transparent via-gold/50 to-transparent;
+@utility brand-rule {
+  @apply h-px bg-gradient-to-l from-transparent via-brand/50 to-transparent;
 }
 @utility skeleton {
   background: linear-gradient(90deg, var(--color-surface-mid) 0%, var(--color-surface-low) 50%, var(--color-surface-mid) 100%);
@@ -158,4 +158,55 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   &::-webkit-scrollbar {
     display: none;
   }
+}
+
+/* ---------------- accessibility preferences (set on <html>) ---------------- */
+html.a11y-text-lg {
+  font-size: 112.5%;
+}
+html.a11y-text-xl {
+  font-size: 125%;
+}
+html.a11y-contrast {
+  --color-bg: #ffffff;
+  --color-surface-low: #ffffff;
+  --color-surface-mid: #f4e8e9;
+  --color-ink: #000000;
+  --color-ink-soft: #111827;
+  --color-muted: #1f2937;
+  --color-line: #4b5563;
+  --color-line-strong: #111827;
+  --color-brand: #6a1a2e;
+  --color-brand-deep: #4a0f1f;
+}
+html.a11y-contrast .card {
+  border-color: var(--color-line);
+}
+html.a11y-links a:not(.btn):not([class*="btn-"]) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+html.a11y-no-motion *,
+html.a11y-no-motion *::before,
+html.a11y-no-motion *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+/* "skip to main content" link: hidden until focused with the keyboard */
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  inset-inline-start: 0.5rem;
+  z-index: 100;
+  transform: translateY(-200%);
+  border-radius: 0.75rem;
+  background: var(--color-dark);
+  color: #fff;
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+}
+.skip-link:focus {
+  transform: none;
 }

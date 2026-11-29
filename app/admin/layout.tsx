@@ -10,7 +10,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   if (isDemo()) {
     return (
       <main className="p-6">
-        <EmptyState title="ממשק הניהול עוד לא פעיל" text="ממשק הניהול יפעל לאחר חיבור מסד הנתונים והגדרת משתמש מנהל (ראו README)." action={<Link href="/" className="btn-gold">לאתר</Link>} />
+        <EmptyState title="ממשק הניהול עוד לא פעיל" text="ממשק הניהול יפעל לאחר חיבור מסד הנתונים והגדרת משתמש מנהל (ראו README)." action={<Link href="/" className="btn-brand">לאתר</Link>} />
       </main>
     );
   }
@@ -21,16 +21,16 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     <div className="min-h-dvh lg:flex">
       <aside className="bg-dark p-3 text-white lg:sticky lg:top-0 lg:h-dvh lg:w-60 lg:shrink-0 lg:p-4">
         <Link href="/admin" className="mb-3 hidden items-center gap-2 px-2 lg:flex">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gold">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand">
             <SparkIcon />
           </span>
           <span>
-            <span className="block text-xs text-gold-soft">ממשק ניהול</span>
+            <span className="block text-xs text-brand-soft">ממשק ניהול</span>
             <span className="block font-bold">השכרת ציוד</span>
           </span>
         </Link>
         <AdminNav />
-        <Link href="/" className="mt-4 hidden px-3 text-xs text-white/50 hover:text-white lg:block">
+        <Link href="/" className="mt-4 hidden px-3 text-xs text-white/60 hover:text-white lg:block">
           → לאתר הלקוחות
         </Link>
       </aside>

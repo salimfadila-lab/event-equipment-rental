@@ -37,7 +37,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
           <ul className="mt-4 hidden gap-2 text-sm text-ink-soft md:grid">
             {["הובלה, פריקה ואיסוף כלולים במחיר", "המחיר כולל מע״מ", "הציוד מגיע נקי ומוכן לשימוש"].map((t) => (
               <li key={t} className="flex items-center gap-2">
-                <CheckIcon className="h-4 w-4 text-gold" /> {t}
+                <CheckIcon className="h-4 w-4 text-brand" /> {t}
               </li>
             ))}
           </ul>
@@ -54,7 +54,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
               גודל גליל: <span className="font-medium text-ink">{product.attributes.roll_size}</span>
             </p>
           )}
-          <div className="gold-rule my-5" />
+          <div className="brand-rule my-5" />
           <RentalStrip start={cart.start} end={cart.end} returnTo={here} />
           <ProductPicker variants={variants} days={days} unitLabel={product.unit_label} datesHref={`/dates?next=${encodeURIComponent(here)}`} />
         </div>

@@ -69,7 +69,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
           <input type="date" name="to" defaultValue={sp.to} className="field" />
         </label>
         <div className="flex gap-2 sm:col-span-2 lg:col-span-5">
-          <button className="btn-gold min-h-10 text-sm">סינון</button>
+          <button className="btn-brand min-h-10 text-sm">סינון</button>
           <a href="/admin/orders" className="btn-ghost min-h-10 text-sm">
             ניקוי
           </a>

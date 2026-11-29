@@ -45,8 +45,8 @@ export function AvailabilityBadge({ available, wanted }: { available: number | n
 
 const ORDER_TONE: Record<OrderStatus, string> = {
   pending_payment: "bg-surface-mid text-muted",
-  confirmed: "bg-gold-soft text-gold-deep",
-  preparing: "bg-gold-tint text-gold-deep",
+  confirmed: "bg-brand-soft text-brand-deep",
+  preparing: "bg-brand-tint text-brand-deep",
   delivered: "bg-ok-soft text-ok",
   awaiting_pickup: "bg-warn-soft text-warn",
   completed: "bg-dark text-white",
@@ -90,7 +90,7 @@ export function ProductImage({ src, alt, kind, className }: { src: string | null
 export function EmptyState({ title, text, action, icon }: { title: string; text?: string; action?: React.ReactNode; icon?: React.ReactNode }) {
   return (
     <div className="mx-auto my-10 max-w-sm px-6 text-center">
-      {icon && <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gold-tint text-gold-deep">{icon}</div>}
+      {icon && <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-brand-tint text-brand-deep">{icon}</div>}
       <p className="font-display text-2xl font-bold">{title}</p>
       {text && <p className="mt-2 text-ink-soft">{text}</p>}
       {action && <div className="mt-6">{action}</div>}
@@ -100,7 +100,7 @@ export function EmptyState({ title, text, action, icon }: { title: string; text?
 
 export function Alert({ tone = "info", children }: { tone?: "info" | "error" | "success"; children: React.ReactNode }) {
   const t = {
-    info: "border-gold/30 bg-gold-tint/40 text-ink",
+    info: "border-brand/30 bg-brand-tint/40 text-ink",
     error: "border-err/20 bg-err-soft text-err",
     success: "border-ok/20 bg-ok-soft text-ok",
   }[tone];
@@ -117,7 +117,7 @@ export function DemoBanner() {
   return (
     <div className="bg-dark text-center text-xs text-white/85">
       <p className="mx-auto max-w-6xl px-4 py-2">
-        <span className="font-semibold text-gold-bright">מצב תצוגה מקדימה</span> · נתונים לדוגמה בלבד. הזמנה ותשלום יפעלו לאחר חיבור מסד הנתונים.
+        <span className="font-semibold text-brand-bright">מצב תצוגה מקדימה</span> · נתונים לדוגמה בלבד. הזמנה ותשלום יפעלו לאחר חיבור מסד הנתונים.
       </p>
     </div>
   );

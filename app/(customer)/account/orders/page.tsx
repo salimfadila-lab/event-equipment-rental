@@ -17,7 +17,7 @@ function OrderCard({ o }: { o: Order }) {
         <OrderStatusChip status={o.order_status} />
       </div>
       <p className="mt-2 flex items-center gap-2 text-sm text-ink-soft">
-        <CalendarIcon className="h-4 w-4 text-gold" />
+        <CalendarIcon className="h-4 w-4 text-brand" />
         {formatDateHe(o.start_date)} – {formatDateHe(o.end_date)}
         <span className="text-muted">· {o.city}</span>
       </p>
@@ -26,7 +26,7 @@ function OrderCard({ o }: { o: Order }) {
           <b>{formatILS(Number(o.total))}</b>
           <PaymentStatusChip status={o.payment_status} />
         </span>
-        <span className="flex items-center gap-1 text-sm text-gold-deep">
+        <span className="flex items-center gap-1 text-sm text-brand-deep">
           לפרטים <ArrowLeft className="h-4 w-4" />
         </span>
       </div>
@@ -67,7 +67,7 @@ export default async function MyOrdersPage() {
           title="עוד אין הזמנות"
           text="כאן תוכלו לעקוב אחרי הסטטוס של כל הזמנה"
           action={
-            <Link href="/catalog" className="btn-gold">
+            <Link href="/catalog" className="btn-brand">
               להזמנה ראשונה
             </Link>
           }

@@ -41,7 +41,7 @@ export default async function AdminProductsPage() {
                           {p.variants.length} וריאציות · מלאי כולל {p.variants.reduce((s, v) => s + v.total_stock, 0)}
                         </span>
                       </span>
-                      <span className="text-sm font-semibold text-gold-deep">{formatILS(Number(p.base_daily_price))} ליום</span>
+                      <span className="text-sm font-semibold text-brand-deep">{formatILS(Number(p.base_daily_price))} ליום</span>
                       {!p.is_active && <span className="chip bg-surface-mid text-muted">מוסתר</span>}
                     </Link>
                   </li>
@@ -56,7 +56,7 @@ export default async function AdminProductsPage() {
         <h2 className="mb-3 font-display text-lg font-bold">הוספת מוצר חדש</h2>
         {categories.length === 0 ? (
           <p className="text-sm text-muted">
-            יש ליצור קודם <Link href="/admin/categories" className="text-gold-deep">קטגוריה</Link>.
+            יש ליצור קודם <Link href="/admin/categories" className="text-brand-deep">קטגוריה</Link>.
           </p>
         ) : (
           <AdminForm action={saveProduct} submitLabel="הוספת מוצר">

@@ -28,7 +28,7 @@ export default async function AccountPage() {
       <PageHeader title="החשבון שלי" />
       <Container className="max-w-2xl space-y-4 py-5">
         <section className="card flex items-center gap-4 p-5">
-          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-gold-bright to-gold-deep font-display text-xl font-bold text-white">
+          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-brand-bright to-brand-deep font-display text-xl font-bold text-white">
             {initials}
           </span>
           <div className="min-w-0">
@@ -41,7 +41,7 @@ export default async function AccountPage() {
 
         <div className="grid gap-3 sm:grid-cols-2">
           <Link href="/account/orders" className="card card-hover flex items-center gap-3 p-4">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gold-tint text-gold-deep">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-tint text-brand-deep">
               <ReceiptIcon />
             </span>
             <span className="flex-1 font-semibold">ההזמנות שלי</span>
@@ -49,7 +49,7 @@ export default async function AccountPage() {
           </Link>
           {profile.role === "admin" && (
             <Link href="/admin" className="card card-hover flex items-center gap-3 border-dark bg-dark p-4 text-white">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-gold-bright">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-brand-bright">
                 <SettingsIcon />
               </span>
               <span className="flex-1 font-semibold">ממשק ניהול</span>

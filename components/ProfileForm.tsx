@@ -21,7 +21,7 @@ export function ProfileForm({ fullName, phone, email }: { fullName: string; phon
       </label>
       {state?.error && <p className="text-sm text-err">{state.error}</p>}
       {state?.message && <p className="text-sm text-ok">{state.message}</p>}
-      <button className="btn-gold w-full text-base" disabled={pending}>
+      <button className="btn-brand w-full text-base" disabled={pending}>
         שמירה
       </button>
     </form>
