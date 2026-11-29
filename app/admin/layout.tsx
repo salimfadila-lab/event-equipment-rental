@@ -30,7 +30,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           </span>
         </Link>
         <AdminNav />
-        <Link href="/" className="mt-4 hidden px-3 text-xs text-white/50 hover:text-white lg:block">
+        <Link href="/" className="mt-4 hidden px-3 text-xs text-white/60 hover:text-white lg:block">
           → לאתר הלקוחות
         </Link>
       </aside>

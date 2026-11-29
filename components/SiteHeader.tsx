@@ -8,6 +8,7 @@ const links = [
   { href: "/", label: "בית" },
   { href: "/catalog", label: "קטלוג" },
   { href: "/account/orders", label: "ההזמנות שלי" },
+  { href: "/accessibility", label: "נגישות" },
 ];
 
 export function Logo({ compact }: { compact?: boolean }) {

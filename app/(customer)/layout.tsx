@@ -20,7 +20,9 @@ export default async function CustomerLayout({ children }: { children: React.Rea
     <div className="flex min-h-dvh flex-col">
       {isDemo() && <DemoBanner />}
       <SiteHeader cartCount={count} signedIn={signedIn} />
-      <div className="flex-1">{children}</div>
+      <div id="main-content" tabIndex={-1} className="flex-1 outline-none">
+        {children}
+      </div>
       <SiteFooter />
       <BottomNav cartCount={count} />
       <VoiceAssistant />
