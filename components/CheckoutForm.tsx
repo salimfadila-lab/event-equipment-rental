@@ -11,7 +11,7 @@ function Section({ n, title, icon, children }: { n: number; title: string; icon:
       <h2 className="mb-4 flex items-center gap-3 text-lg font-semibold">
         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-dark text-sm font-bold text-white">{n}</span>
         <span className="flex-1">{title}</span>
-        <span className="text-gold">{icon}</span>
+        <span className="text-brand">{icon}</span>
       </h2>
       {children}
     </section>
@@ -82,7 +82,7 @@ export function CheckoutForm({
                 aria-checked={installments === n}
                 onClick={() => setInstallments(n)}
                 className={`rounded-xl border p-3 text-start transition ${
-                  installments === n ? "border-gold bg-gold-tint/50 shadow-[0_0_0_3px_rgba(184,137,46,0.15)]" : "border-line hover:border-line-strong"
+                  installments === n ? "border-brand bg-brand-tint/50 shadow-[0_0_0_3px_rgba(37, 99, 235,0.15)]" : "border-line hover:border-line-strong"
                 }`}
               >
                 <span className="block font-semibold">{n === 1 ? "תשלום אחד" : `${n} תשלומים`}</span>
@@ -108,7 +108,7 @@ export function CheckoutForm({
         <Section n={3} title="מדיניות ביטולים" icon={null}>
           <p className="max-h-40 overflow-y-auto whitespace-pre-line rounded-lg bg-surface-low p-3 text-sm text-ink-soft">{policy || "מדיניות הביטולים תעודכן על ידי העסק."}</p>
           <label className="mt-3 flex cursor-pointer items-start gap-2.5 text-sm">
-            <input type="checkbox" name="accept_policy" required className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--color-gold)]" />
+            <input type="checkbox" name="accept_policy" required className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--color-brand)]" />
             קראתי ואני מאשר/ת את מדיניות הביטולים
           </label>
         </Section>
@@ -127,7 +127,7 @@ export function CheckoutForm({
               <p className="text-xs text-muted">{installments > 1 ? `${installments} תשלומים` : "לתשלום"}</p>
               <p className="text-xl font-bold">{formatILS(total)}</p>
             </div>
-            <button type="submit" className="btn-gold flex-1 text-base" disabled={pending}>
+            <button type="submit" className="btn-brand flex-1 text-base" disabled={pending}>
               <LockIcon className="h-4 w-4" />
               {pending ? "שומרים את הציוד עבורך…" : "מעבר לתשלום מאובטח"}
             </button>

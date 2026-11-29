@@ -54,7 +54,7 @@ export function DateRangeForm({
 
       <div className="flex min-h-6 items-center gap-2 text-sm" aria-live="polite">
         {days > 0 ? (
-          <span className="chip bg-gold-tint px-3 py-1 text-sm text-gold-deep">
+          <span className="chip bg-brand-tint px-3 py-1 text-sm text-brand-deep">
             {days === 1 ? "יום השכרה אחד" : `${days} ימי השכרה`}
           </span>
         ) : (
@@ -70,7 +70,7 @@ export function DateRangeForm({
           {state.error}
         </p>
       )}
-      <button type="submit" className="btn-gold w-full text-base" disabled={pending}>
+      <button type="submit" className="btn-brand w-full text-base" disabled={pending}>
         {pending ? "בודק זמינות…" : submitLabel}
         <ArrowLeft />
       </button>

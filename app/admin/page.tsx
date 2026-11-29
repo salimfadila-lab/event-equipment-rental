@@ -50,8 +50,8 @@ export default async function AdminDashboard() {
 
       <section className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
         {CARDS.map((c, i) => (
-          <Link key={c.status} href={`/admin/orders?status=${c.status}`} className="card p-4 hover:ring-2 hover:ring-gold/30">
-            <p className="text-3xl font-bold text-gold-deep">{counts[i]}</p>
+          <Link key={c.status} href={`/admin/orders?status=${c.status}`} className="card p-4 hover:ring-2 hover:ring-brand/30">
+            <p className="text-3xl font-bold text-brand-deep">{counts[i]}</p>
             <p className="mt-1 text-sm text-ink-soft">{c.label}</p>
           </Link>
         ))}
@@ -75,7 +75,7 @@ export default async function AdminDashboard() {
             <ul className="divide-y divide-line/50 text-sm">
               {low.slice(0, 12).map((l) => (
                 <li key={l.variant_id} className="flex items-center justify-between py-2">
-                  <Link href={`/admin/availability?variant=${l.variant_id}`} className="hover:text-gold-deep">
+                  <Link href={`/admin/availability?variant=${l.variant_id}`} className="hover:text-brand-deep">
                     {l.v.productName} {l.v.label && <span className="text-muted">· {l.v.label}</span>}
                   </Link>
                   <span className={`chip ${l.available <= 0 ? "bg-err-soft text-err" : "bg-warn-soft text-warn"}`}>
@@ -91,7 +91,7 @@ export default async function AdminDashboard() {
       <section className="card overflow-x-auto p-4">
         <div className="mb-3 flex items-center justify-between">
           <h2 className="font-semibold">הזמנות אחרונות</h2>
-          <Link href="/admin/orders" className="text-sm text-gold-deep">
+          <Link href="/admin/orders" className="text-sm text-brand-deep">
             לכל ההזמנות
           </Link>
         </div>
@@ -107,7 +107,7 @@ function OrderMiniList({ orders, dateKey, empty }: { orders: AdminOrder[]; dateK
     <ul className="divide-y divide-line/50 text-sm">
       {orders.map((o) => (
         <li key={o.id}>
-          <Link href={`/admin/orders/${o.id}`} className="flex items-center justify-between gap-2 py-2 hover:text-gold-deep">
+          <Link href={`/admin/orders/${o.id}`} className="flex items-center justify-between gap-2 py-2 hover:text-brand-deep">
             <span>
               <b>{formatDateHe(o[dateKey])}</b> · #{o.order_number} · {o.customer?.full_name} · {o.city}
             </span>

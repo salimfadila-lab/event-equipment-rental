@@ -25,7 +25,7 @@ export function AdminNav() {
           key={href}
           href={href}
           className={`flex shrink-0 items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition ${
-            active(href) ? "bg-gold font-semibold text-white" : "text-white/75 hover:bg-white/10 hover:text-white"
+            active(href) ? "bg-brand font-semibold text-white" : "text-white/75 hover:bg-white/10 hover:text-white"
           }`}
         >
           <Icon className="h-5 w-5" />

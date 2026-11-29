@@ -18,7 +18,7 @@ export default async function DatesPage({ searchParams }: { searchParams: Promis
         <FlowSteps current={0} />
         <div className="card p-5 md:p-7">
           <div className="mb-5 flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-dark text-gold-bright">
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-dark text-brand-bright">
               <CalendarIcon />
             </span>
             <div>
@@ -30,7 +30,7 @@ export default async function DatesPage({ searchParams }: { searchParams: Promis
         </div>
         {cart.items.length > 0 && (
           <p className="flex items-start gap-2 text-sm text-ink-soft">
-            <InfoIcon className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+            <InfoIcon className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
             שינוי התאריכים יחשב מחדש את המחיר והזמינות של כל הפריטים בסל.
           </p>
         )}

@@ -99,7 +99,7 @@ export function ProductPicker({
                   aria-checked={isSel}
                   onClick={() => choose(v)}
                   className={`relative flex min-h-12 items-center gap-2 rounded-xl border px-4 text-sm transition ${
-                    isSel ? "border-gold bg-gold-tint/50 font-semibold shadow-[0_0_0_3px_rgba(184,137,46,0.15)]" : "border-line bg-surface hover:border-line-strong"
+                    isSel ? "border-brand bg-brand-tint/50 font-semibold shadow-[0_0_0_3px_rgba(37, 99, 235,0.15)]" : "border-line bg-surface hover:border-line-strong"
                   } ${out ? "text-muted line-through decoration-muted/60" : ""}`}
                 >
                   <Swatch color={v.color} size="md" />
@@ -118,7 +118,7 @@ export function ProductPicker({
 
       <section className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-surface-low px-4 py-3">
         <p>
-          <span className="font-display text-2xl font-bold text-gold-deep">{formatILS(selected.price)}</span>
+          <span className="font-display text-2xl font-bold text-brand-deep">{formatILS(selected.price)}</span>
           <span className="text-sm text-muted"> ל{unitLabel} ליום</span>
         </p>
         <AvailabilityBadge available={selected.available} wanted={qty} />
@@ -147,7 +147,7 @@ export function ProductPicker({
           </div>
           <div className="flex gap-1.5">
             {QUICK.filter((q) => q <= max).map((q) => (
-              <button key={q} type="button" onClick={() => changeQty(q)} className={`chip border px-3 py-1.5 text-sm ${qty === q ? "border-gold bg-gold-tint text-gold-deep" : "border-line bg-surface text-ink-soft hover:border-line-strong"}`}>
+              <button key={q} type="button" onClick={() => changeQty(q)} className={`chip border px-3 py-1.5 text-sm ${qty === q ? "border-brand bg-brand-tint text-brand-deep" : "border-line bg-surface text-ink-soft hover:border-line-strong"}`}>
                 {q}
               </button>
             ))}
@@ -157,7 +157,7 @@ export function ProductPicker({
       </section>
 
       {days !== null && total !== null && (
-        <section className="rounded-xl border border-gold/30 bg-gradient-to-l from-gold-tint/50 to-surface p-4">
+        <section className="rounded-xl border border-brand/30 bg-gradient-to-l from-brand-tint/50 to-surface p-4">
           <div className="flex items-baseline justify-between gap-2">
             <p className="text-sm text-ink-soft">
               {qty} × {formatILS(selected.price)} × {days} {days === 1 ? "יום" : "ימים"}
@@ -187,7 +187,7 @@ export function ProductPicker({
             <button type="button" className="btn-ghost btn-sm" onClick={() => setAdded(false)}>
               המשך קנייה
             </button>
-            <Link href="/cart" className="btn-gold btn-sm">
+            <Link href="/cart" className="btn-brand btn-sm">
               <BagIcon className="h-4 w-4" /> לסל
             </Link>
           </div>
@@ -197,7 +197,7 @@ export function ProductPicker({
               <p className="text-xs text-muted">{days ? "סה״כ לפריט" : "מחיר ליום"}</p>
               <p className="text-xl font-bold">{formatILS(total ?? selected.price)}</p>
             </div>
-            <button type="button" className="btn-gold min-w-40 text-base md:w-full" onClick={submit} disabled={pending || soldOut}>
+            <button type="button" className="btn-brand min-w-40 text-base md:w-full" onClick={submit} disabled={pending || soldOut}>
               {soldOut ? "לא זמין בתאריכים אלו" : actionLabel}
             </button>
           </div>
