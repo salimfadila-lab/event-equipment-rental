@@ -89,7 +89,7 @@ export default async function CartPage() {
 
           {/* mobile sticky total */}
           <div className="h-20 lg:hidden" />
-          <div className="fixed inset-x-0 bottom-16 z-20 border-t border-line/70 bg-surface/95 px-4 py-3 shadow-[0_-6px_24px_rgba(29,27,24,0.08)] backdrop-blur md:bottom-0 lg:hidden">
+          <div className="fixed inset-x-0 bottom-16 z-20 border-t border-line/70 bg-surface/95 px-4 py-3 shadow-[0_-6px_24px_rgba(15,27,45,0.08)] backdrop-blur md:bottom-0 lg:hidden">
             <div className="mx-auto flex max-w-6xl items-center gap-3">
               <div className="shrink-0">
                 <p className="text-xs text-muted">{quote.days ? `סה״כ ל-${quote.days} ימים` : "בחרו תאריכים"}</p>

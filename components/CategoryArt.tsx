@@ -72,7 +72,7 @@ export function CategoryArt({ kind, className, label }: { kind?: string | null; 
       <svg viewBox="0 0 100 100" className="h-3/5 max-h-40 w-auto drop-shadow-sm" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
         {art[k]}
       </svg>
-      <span className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(135deg,transparent_0_14px,rgba(184,137,46,0.05)_14px_15px)]" />
+      <span className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(135deg,transparent_0_14px,rgba(37,99,235,0.05)_14px_15px)]" />
     </div>
   );
 }
