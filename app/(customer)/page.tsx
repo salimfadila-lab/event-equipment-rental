@@ -26,7 +26,7 @@ export default async function HomePage() {
 
       {/* hero */}
       <section className="relative overflow-hidden">
-        <div className="pointer-events-none absolute -top-40 start-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(217,171,82,0.28),transparent)] rtl:translate-x-1/2" />
+        <div className="pointer-events-none absolute -top-40 start-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(217,160,168,0.28),transparent)] rtl:translate-x-1/2" />
         <Container className="relative grid items-center gap-8 pb-10 pt-6 md:grid-cols-[1.1fr_1fr] md:gap-12 md:pb-16 md:pt-14">
           <div className="animate-rise">
             <span className="chip bg-gold-tint px-3 py-1.5 text-gold-deep">

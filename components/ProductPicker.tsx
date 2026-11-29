@@ -99,7 +99,7 @@ export function ProductPicker({
                   aria-checked={isSel}
                   onClick={() => choose(v)}
                   className={`relative flex min-h-12 items-center gap-2 rounded-xl border px-4 text-sm transition ${
-                    isSel ? "border-gold bg-gold-tint/50 font-semibold shadow-[0_0_0_3px_rgba(184,137,46,0.15)]" : "border-line bg-surface hover:border-line-strong"
+                    isSel ? "border-gold bg-gold-tint/50 font-semibold shadow-[0_0_0_3px_rgba(140,42,65,0.15)]" : "border-line bg-surface hover:border-line-strong"
                   } ${out ? "text-muted line-through decoration-muted/60" : ""}`}
                 >
                   <Swatch color={v.color} size="md" />
@@ -175,7 +175,7 @@ export function ProductPicker({
       )}
 
       {/* action bar: fixed on mobile, inline on desktop */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line/70 bg-surface/95 px-4 pb-[calc(env(safe-area-inset-bottom)+12px)] pt-3 shadow-[0_-6px_24px_rgba(29,27,24,0.08)] backdrop-blur md:static md:z-auto md:border-0 md:bg-transparent md:p-0 md:shadow-none">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line/70 bg-surface/95 px-4 pb-[calc(env(safe-area-inset-bottom)+12px)] pt-3 shadow-[0_-6px_24px_rgba(35,20,23,0.08)] backdrop-blur md:static md:z-auto md:border-0 md:bg-transparent md:p-0 md:shadow-none">
         {added ? (
           <div className="flex items-center gap-3">
             <p className="flex flex-1 items-center gap-2 font-medium text-ok">

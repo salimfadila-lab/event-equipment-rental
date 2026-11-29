@@ -1,29 +1,30 @@
 @import "tailwindcss";
 
 /* ============================================================
-   Design system — "Elegant Black & Gold RTL" (Stitch project)
+   Design system — "Burgundy & Rose RTL" (branch: מאהר)
+   Token names keep "gold" = brand accent, "dark" = deep brand tone
    ============================================================ */
 @theme {
   /* surfaces */
-  --color-bg: #fbf7f1;
+  --color-bg: #fbf6f5;
   --color-surface: #ffffff;
-  --color-surface-low: #f8f2ea;
-  --color-surface-mid: #f1e9df;
-  --color-surface-high: #e9dfd2;
+  --color-surface-low: #f8efee;
+  --color-surface-mid: #f2e4e3;
+  --color-surface-high: #e9d6d7;
   /* ink */
-  --color-ink: #1d1b18;
-  --color-ink-soft: #4f4537;
-  --color-muted: #7d7263;
-  --color-line: #e2d5c3;
-  --color-line-strong: #cdb99d;
+  --color-ink: #231417;
+  --color-ink-soft: #4e3439;
+  --color-muted: #7f6569;
+  --color-line: #ecd9da;
+  --color-line-strong: #d6b5b9;
   /* brand */
-  --color-gold: #b8892e;
-  --color-gold-deep: #7d5700;
-  --color-gold-bright: #d9ab52;
-  --color-gold-soft: #ffe7bd;
-  --color-gold-tint: #f8e3bf;
-  --color-dark: #24211d;
-  --color-dark-soft: #3a352f;
+  --color-gold: #8c2a41;
+  --color-gold-deep: #6a1a2e;
+  --color-gold-bright: #d9a0a8;
+  --color-gold-soft: #f8dfe3;
+  --color-gold-tint: #f3dadd;
+  --color-dark: #2b1218;
+  --color-dark-soft: #42242b;
   /* status */
   --color-ok: #2e7d4f;
   --color-ok-soft: #e1f1e6;
@@ -36,9 +37,9 @@
   --font-display: var(--font-frank), var(--font-rubik), serif;
 
   --radius-card: 1rem;
-  --shadow-soft: 0 1px 2px rgba(29, 27, 24, 0.04), 0 8px 24px rgba(29, 27, 24, 0.06);
-  --shadow-lift: 0 2px 4px rgba(29, 27, 24, 0.05), 0 16px 40px rgba(29, 27, 24, 0.1);
-  --shadow-gold: 0 6px 18px rgba(184, 137, 46, 0.35);
+  --shadow-soft: 0 1px 2px rgba(35, 20, 23, 0.04), 0 8px 24px rgba(35, 20, 23, 0.06);
+  --shadow-lift: 0 2px 4px rgba(35, 20, 23, 0.05), 0 16px 40px rgba(35, 20, 23, 0.1);
+  --shadow-gold: 0 6px 18px rgba(140, 42, 65, 0.3);
 
   --animate-rise: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   @keyframes rise {
@@ -120,7 +121,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   @apply inline-flex min-h-12 select-none items-center justify-center gap-2 rounded-xl px-5 font-medium transition duration-150 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
 }
 @utility btn-gold {
-  @apply btn bg-gradient-to-l from-gold to-gold-bright text-white shadow-[var(--shadow-gold)] hover:from-gold-deep hover:to-gold;
+  @apply btn bg-gradient-to-l from-gold-deep to-gold text-white shadow-[var(--shadow-gold)] hover:from-dark-soft hover:to-gold-deep;
 }
 @utility btn-dark {
   @apply btn bg-dark text-white hover:bg-ink;
