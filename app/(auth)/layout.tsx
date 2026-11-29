@@ -26,14 +26,19 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
             ))}
           </ul>
         </div>
-        <p className="relative text-xs text-white/40">השכרת ציוד לאירועים</p>
+        <p className="relative text-xs text-white/60">השכרת ציוד לאירועים</p>
       </section>
 
       <section className="flex flex-col items-center justify-center p-4 py-10">
         <div className="mb-8 lg:hidden">
           <Logo />
         </div>
-        <div className="card w-full max-w-md p-6 md:p-8">{children}</div>
+        <div id="main-content" tabIndex={-1} className="card w-full max-w-md p-6 outline-none md:p-8">
+          {children}
+        </div>
+        <a href="/accessibility" className="mt-6 text-sm text-ink-soft underline underline-offset-4 hover:text-brand-deep">
+          הצהרת נגישות
+        </a>
       </section>
     </main>
   );

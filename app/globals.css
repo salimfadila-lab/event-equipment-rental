@@ -14,7 +14,7 @@
   /* ink */
   --color-ink: #0f1a2e;
   --color-ink-soft: #364560;
-  --color-muted: #5f6f88;
+  --color-muted: #55647c;
   --color-line: #d6e0ef;
   --color-line-strong: #b3c4de;
   /* brand (blue) — text on brand / brand-deep meets WCAG AA */
@@ -26,9 +26,9 @@
   --color-dark: #0f1d3a;
   --color-dark-soft: #1c2c4f;
   /* status */
-  --color-ok: #2e7d4f;
+  --color-ok: #236640;
   --color-ok-soft: #e1f1e6;
-  --color-warn: #9a6200;
+  --color-warn: #865300;
   --color-warn-soft: #fdefcf;
   --color-err: #b3261e;
   --color-err-soft: #fde3e0;
@@ -158,4 +158,55 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   &::-webkit-scrollbar {
     display: none;
   }
+}
+
+/* ---------------- accessibility preferences (set on <html>) ---------------- */
+html.a11y-text-lg {
+  font-size: 112.5%;
+}
+html.a11y-text-xl {
+  font-size: 125%;
+}
+html.a11y-contrast {
+  --color-bg: #ffffff;
+  --color-surface-low: #ffffff;
+  --color-surface-mid: #eef2f8;
+  --color-ink: #000000;
+  --color-ink-soft: #111827;
+  --color-muted: #1f2937;
+  --color-line: #4b5563;
+  --color-line-strong: #111827;
+  --color-brand: #1d4ed8;
+  --color-brand-deep: #1e3a8a;
+}
+html.a11y-contrast .card {
+  border-color: var(--color-line);
+}
+html.a11y-links a:not(.btn):not([class*="btn-"]) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+html.a11y-no-motion *,
+html.a11y-no-motion *::before,
+html.a11y-no-motion *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+/* "skip to main content" link: hidden until focused with the keyboard */
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  inset-inline-start: 0.5rem;
+  z-index: 100;
+  transform: translateY(-200%);
+  border-radius: 0.75rem;
+  background: var(--color-dark);
+  color: #fff;
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+}
+.skip-link:focus {
+  transform: none;
 }

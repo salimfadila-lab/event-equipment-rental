@@ -27,9 +27,12 @@ export function SiteFooter() {
           <Link href="/account" className="hover:text-white">
             החשבון שלי
           </Link>
+          <Link href="/accessibility" className="font-semibold text-white underline underline-offset-4 hover:text-brand-bright">
+            הצהרת נגישות
+          </Link>
         </nav>
       </div>
-      <div className="border-t border-white/10 py-4 text-center text-xs text-white/40">כל המחירים כוללים מע״מ, הובלה ואיסוף</div>
+      <div className="border-t border-white/10 py-4 text-center text-xs text-white/60">כל המחירים כוללים מע״מ, הובלה ואיסוף</div>
     </footer>
   );
 }
