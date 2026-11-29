@@ -23,7 +23,7 @@ export default async function AdminProductPage({ params }: { params: Promise<{ i
   return (
     <div className="max-w-5xl space-y-6">
       <div className="flex items-center gap-3">
-        <Link href="/admin/products" className="text-sm text-gold-deep">
+        <Link href="/admin/products" className="text-sm text-brand-deep">
           → מוצרים
         </Link>
         <h1 className="font-display text-3xl font-bold">{p.name}</h1>
@@ -53,7 +53,7 @@ export default async function AdminProductPage({ params }: { params: Promise<{ i
             </li>
           ))}
         </ul>
-        <div className="mt-4 rounded-lg border border-dashed border-gold p-3">
+        <div className="mt-4 rounded-lg border border-dashed border-brand p-3">
           <p className="mb-2 text-sm font-medium">הוספת וריאציה</p>
           <AdminForm action={saveVariant} inline submitLabel="הוספה">
             <VariantFields productId={p.id} />

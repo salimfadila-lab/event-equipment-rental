@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getSessionProfile } from "@/lib/supabase/server";
 import type { OrderStatus } from "@/lib/types";
+import { todayIso } from "@/lib/pricing";
 
 export interface AdminState {
   error?: string;
@@ -186,11 +187,17 @@ export async function saveSettings(_p: AdminState | undefined, f: FormData): Pro
     const low = num(f, "low_stock_threshold");
     if (!ttl || ttl < 5 || ttl > 120) return { error: "זמן שמירת מלאי: בין 5 ל-120 דקות" };
     if (!maxInst || maxInst < 1 || maxInst > 12) return { error: "מספר תשלומים מרבי: בין 1 ל-12" };
+    const a11yEmail = str(f, "accessibility_email");
+    if (a11yEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a11yEmail)) return { error: "כתובת דוא״ל לפניות נגישות אינה תקינה" };
     const rows = [
       { key: "hold_ttl_minutes", value: ttl },
       { key: "max_installments", value: maxInst },
       { key: "low_stock_threshold", value: low ?? 10 },
       { key: "cancellation_policy", value: str(f, "cancellation_policy") },
+      { key: "accessibility_coordinator_name", value: str(f, "accessibility_coordinator_name") },
+      { key: "accessibility_phone", value: str(f, "accessibility_phone") },
+      { key: "accessibility_email", value: str(f, "accessibility_email") },
+      { key: "accessibility_updated_at", value: /^\d{4}-\d{2}-\d{2}$/.test(str(f, "accessibility_updated_at")) ? str(f, "accessibility_updated_at") : todayIso() },
     ];
     const { error } = await supabase.from("settings").upsert(rows);
     if (error) return { error: "השמירה נכשלה" };

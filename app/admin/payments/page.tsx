@@ -29,7 +29,7 @@ export default async function PaymentsPage() {
       <h1 className="font-display text-3xl font-bold">מעקב תשלומים</h1>
       <div className="card inline-block p-4">
         <p className="text-sm text-muted">סה״כ תשלומים שאושרו (200 האחרונים)</p>
-        <p className="text-2xl font-bold text-gold-deep">{formatILS(paidTotal)}</p>
+        <p className="text-2xl font-bold text-brand-deep">{formatILS(paidTotal)}</p>
       </div>
       <div className="card overflow-x-auto p-4">
         <table className="w-full min-w-[720px] text-sm">
@@ -50,7 +50,7 @@ export default async function PaymentsPage() {
                 <td className="p-2">{new Date(r.created_at).toLocaleString("he-IL")}</td>
                 <td className="p-2">
                   {r.order && (
-                    <Link href={`/admin/orders/${r.order.id}`} className="text-gold-deep">
+                    <Link href={`/admin/orders/${r.order.id}`} className="text-brand-deep">
                       #{r.order.order_number}
                     </Link>
                   )}

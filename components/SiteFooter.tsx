@@ -11,10 +11,10 @@ export function SiteFooter() {
         </div>
         <ul className="space-y-2 text-sm">
           <li className="flex items-center gap-2">
-            <TruckIcon className="h-4 w-4 text-gold-bright" /> הובלה ואיסוף כלולים במחיר
+            <TruckIcon className="h-4 w-4 text-brand-bright" /> הובלה ואיסוף כלולים במחיר
           </li>
           <li className="flex items-center gap-2">
-            <CardIcon className="h-4 w-4 text-gold-bright" /> תשלום מאובטח, עד 12 תשלומים
+            <CardIcon className="h-4 w-4 text-brand-bright" /> תשלום מאובטח, עד 12 תשלומים
           </li>
         </ul>
         <nav className="flex flex-col gap-2 text-sm">
@@ -27,9 +27,12 @@ export function SiteFooter() {
           <Link href="/account" className="hover:text-white">
             החשבון שלי
           </Link>
+          <Link href="/accessibility" className="font-semibold text-white underline underline-offset-4 hover:text-brand-bright">
+            הצהרת נגישות
+          </Link>
         </nav>
       </div>
-      <div className="border-t border-white/10 py-4 text-center text-xs text-white/40">כל המחירים כוללים מע״מ, הובלה ואיסוף</div>
+      <div className="border-t border-white/10 py-4 text-center text-xs text-white/60">כל המחירים כוללים מע״מ, הובלה ואיסוף</div>
     </footer>
   );
 }

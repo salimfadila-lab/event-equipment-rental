@@ -26,7 +26,7 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
   return (
     <div className="max-w-5xl space-y-5">
       <div className="flex flex-wrap items-center gap-3">
-        <Link href="/admin/orders" className="text-sm text-gold-deep">
+        <Link href="/admin/orders" className="text-sm text-brand-deep">
           → הזמנות
         </Link>
         <h1 className="font-display text-3xl font-bold">הזמנה #{o.order_number}</h1>
@@ -40,13 +40,13 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
           <p>{o.customer?.full_name}</p>
           <p>
             טלפון:{" "}
-            <a href={`tel:${o.customer?.phone}`} dir="ltr" className="text-gold-deep">
+            <a href={`tel:${o.customer?.phone}`} dir="ltr" className="text-brand-deep">
               {o.customer?.phone}
             </a>
           </p>
           <p>
             דוא״ל:{" "}
-            <a href={`mailto:${o.customer?.email}`} dir="ltr" className="text-gold-deep">
+            <a href={`mailto:${o.customer?.email}`} dir="ltr" className="text-brand-deep">
               {o.customer?.email}
             </a>
           </p>

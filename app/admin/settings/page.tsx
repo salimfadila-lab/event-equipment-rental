@@ -30,6 +30,35 @@ export default async function SettingsPage() {
             <span className="label">מדיניות ביטולים והחזרים (מוצגת ללקוח לפני התשלום)</span>
             <textarea name="cancellation_policy" rows={6} defaultValue={String(s.cancellation_policy ?? "")} className="field" />
           </label>
+
+          <fieldset className="space-y-3 rounded-xl border border-line p-4">
+            <legend className="px-1 font-display text-lg font-bold">הצהרת נגישות</legend>
+            <p className="text-sm text-muted">
+              פרטים אלה מוצגים ב
+              <a href="/accessibility" className="text-brand-deep underline">
+                הצהרת הנגישות
+              </a>{" "}
+              כדי שלקוחות יוכלו לפנות בנושא נגישות (חובה לפי תקנה 35ה). יש למלא שם וטלפון או דוא״ל.
+            </p>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <label>
+                <span className="label">שם רכז/ת הנגישות</span>
+                <input name="accessibility_coordinator_name" defaultValue={String(s.accessibility_coordinator_name ?? "")} className="field" />
+              </label>
+              <label>
+                <span className="label">תאריך עדכון ההצהרה</span>
+                <input name="accessibility_updated_at" type="date" defaultValue={String(s.accessibility_updated_at ?? "")} className="field" />
+              </label>
+              <label>
+                <span className="label">טלפון לפניות נגישות</span>
+                <input name="accessibility_phone" type="tel" dir="ltr" defaultValue={String(s.accessibility_phone ?? "")} className="field text-right" />
+              </label>
+              <label>
+                <span className="label">דוא״ל לפניות נגישות</span>
+                <input name="accessibility_email" type="email" dir="ltr" defaultValue={String(s.accessibility_email ?? "")} className="field text-right" />
+              </label>
+            </div>
+          </fieldset>
         </AdminForm>
       </section>
     </div>

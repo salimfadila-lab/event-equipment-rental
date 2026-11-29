@@ -12,12 +12,12 @@ export function OrderTimeline({ status }: { status: OrderStatus }) {
           <li key={s} className="flex flex-1 flex-col items-center gap-1 text-center">
             <span
               className={`flex h-7 w-7 items-center justify-center rounded-full border-2 ${
-                done ? "border-gold bg-gold text-white" : "border-line bg-surface text-muted"
+                done ? "border-brand bg-brand text-white" : "border-line bg-surface text-muted"
               }`}
             >
               {done ? <CheckIcon className="h-4 w-4" /> : <span className="text-xs">{i + 1}</span>}
             </span>
-            <span className={`text-[10px] leading-tight ${done ? "font-semibold text-gold-deep" : "text-muted"}`}>{ORDER_STATUS_LABEL[s]}</span>
+            <span className={`text-[10px] leading-tight ${done ? "font-semibold text-brand-deep" : "text-muted"}`}>{ORDER_STATUS_LABEL[s]}</span>
           </li>
         );
       })}

@@ -18,7 +18,7 @@ export default async function FailedPage({ searchParams }: { searchParams: Promi
         <h1 className="font-display text-3xl font-bold">התשלום לא הושלם</h1>
         <p className="text-ink-soft">{(reason && REASONS[reason]) || "התשלום נדחה או בוטל. ההזמנה לא אושרה והסל שלכם נשמר."}</p>
         <div className="grid gap-2">
-          <Link href="/cart" className="btn-gold">
+          <Link href="/cart" className="btn-brand">
             חזרה לסל ונסיון נוסף
           </Link>
           <Link href="/" className="btn-ghost">

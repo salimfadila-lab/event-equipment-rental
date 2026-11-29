@@ -32,13 +32,13 @@ export function BottomNav({ cartCount }: { cartCount: number }) {
               <Link
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`relative flex min-h-16 flex-col items-center justify-center gap-1 text-[11px] transition ${active ? "font-semibold text-gold-deep" : "text-muted"}`}
+                className={`relative flex min-h-16 flex-col items-center justify-center gap-1 text-[11px] transition ${active ? "font-semibold text-brand-deep" : "text-muted"}`}
               >
-                {active && <span className="absolute top-0 h-0.5 w-8 rounded-full bg-gold" />}
+                {active && <span className="absolute top-0 h-0.5 w-8 rounded-full bg-brand" />}
                 <span className="relative">
                   <Icon className="h-6 w-6" />
                   {href === "/cart" && cartCount > 0 && (
-                    <span className="absolute -top-1.5 -start-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-gold px-1 text-[10px] font-bold text-white">
+                    <span className="absolute -top-1.5 -start-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand px-1 text-[10px] font-bold text-white">
                       {cartCount}
                     </span>
                   )}

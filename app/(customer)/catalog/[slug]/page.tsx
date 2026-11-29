@@ -66,10 +66,10 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
                       <div className="mt-auto flex items-end justify-between border-t border-line/60 pt-3">
                         <p>
                           {!samePrice && <span className="text-xs text-muted">החל מ־</span>}
-                          <span className="text-xl font-bold text-gold-deep">{formatILS(minPrice)}</span>
+                          <span className="text-xl font-bold text-brand-deep">{formatILS(minPrice)}</span>
                           <span className="text-sm text-muted"> ל{p.unit_label} ליום</span>
                         </p>
-                        <span className="text-sm font-medium text-ink-soft transition group-hover:text-gold-deep">לבחירה ←</span>
+                        <span className="text-sm font-medium text-ink-soft transition group-hover:text-brand-deep">לבחירה ←</span>
                       </div>
                     </div>
                   </Link>

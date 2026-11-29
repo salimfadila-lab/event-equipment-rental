@@ -18,12 +18,12 @@ export function LoginForm({ next }: { next: string }) {
         <input type="password" name="password" required autoComplete="current-password" dir="ltr" className="field text-right" />
       </label>
       {state?.error && <p role="alert" className="rounded-xl bg-err-soft px-3 py-2 text-sm text-err">{state.error}</p>}
-      <button className="btn-gold w-full text-base" disabled={pending}>
+      <button className="btn-brand w-full text-base" disabled={pending}>
         {pending ? "מתחבר…" : "התחברות"}
       </button>
       <p className="text-center text-sm text-ink-soft">
         אין לכם חשבון?{" "}
-        <Link href={`/register?next=${encodeURIComponent(next)}`} className="font-medium text-gold-deep">
+        <Link href={`/register?next=${encodeURIComponent(next)}`} className="font-medium text-brand-deep">
           הרשמה
         </Link>
       </p>
@@ -56,12 +56,12 @@ export function RegisterForm({ next }: { next: string }) {
         <input type="password" name="password" required minLength={8} autoComplete="new-password" dir="ltr" className="field text-right" />
       </label>
       {state?.error && <p role="alert" className="rounded-xl bg-err-soft px-3 py-2 text-sm text-err">{state.error}</p>}
-      <button className="btn-gold w-full text-base" disabled={pending}>
+      <button className="btn-brand w-full text-base" disabled={pending}>
         {pending ? "נרשם…" : "יצירת חשבון"}
       </button>
       <p className="text-center text-sm text-ink-soft">
         כבר רשומים?{" "}
-        <Link href={`/login?next=${encodeURIComponent(next)}`} className="font-medium text-gold-deep">
+        <Link href={`/login?next=${encodeURIComponent(next)}`} className="font-medium text-brand-deep">
           התחברות
         </Link>
       </p>
