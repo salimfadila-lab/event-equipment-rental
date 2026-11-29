@@ -126,9 +126,9 @@ export function VoiceAssistant() {
           className={`fixed end-4 z-40 flex h-14 items-center gap-2 rounded-full bg-dark ps-4 pe-5 text-white shadow-[var(--shadow-lift)] transition hover:bg-ink md:bottom-6 ${raised ? "bottom-28" : "bottom-20"}`}
           aria-label="פתיחת העוזר הקולי"
         >
-          <span className="relative flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-gold-bright to-gold-deep">
+          <span className="relative flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-brand-bright to-brand-deep">
             <MicIcon className="h-5 w-5" />
-            {live && <span className="absolute inset-0 animate-ping rounded-full bg-gold/60" />}
+            {live && <span className="absolute inset-0 animate-ping rounded-full bg-brand/60" />}
           </span>
           <span className="text-sm font-semibold">{live ? "בשיחה" : "דברו איתנו"}</span>
         </button>
@@ -142,9 +142,9 @@ export function VoiceAssistant() {
           className={`fixed inset-x-3 z-50 flex max-h-[70dvh] flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-[var(--shadow-lift)] md:inset-x-auto md:end-6 md:bottom-6 md:w-96 ${raised ? "bottom-28" : "bottom-20"}`}
         >
           <header className="flex items-center gap-3 bg-dark px-4 py-3 text-white">
-            <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-gold-bright to-gold-deep">
+            <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-brand-bright to-brand-deep">
               <MicIcon className="h-5 w-5" />
-              {live && speaking && <span className="absolute inset-0 animate-ping rounded-full bg-gold/50" />}
+              {live && speaking && <span className="absolute inset-0 animate-ping rounded-full bg-brand/50" />}
             </span>
             <div className="flex-1">
               <p className="font-semibold">עוזר המכירות הקולי</p>
@@ -183,7 +183,7 @@ export function VoiceAssistant() {
             {lines.map((l) => (
               <p
                 key={l.id}
-                className={`max-w-[85%] rounded-2xl px-3 py-2 ${l.role === "user" ? "ms-auto bg-gold-tint text-ink" : "me-auto border border-line bg-surface"}`}
+                className={`max-w-[85%] rounded-2xl px-3 py-2 ${l.role === "user" ? "ms-auto bg-brand-tint text-ink" : "me-auto border border-line bg-surface"}`}
               >
                 {l.text}
               </p>
@@ -207,7 +207,7 @@ export function VoiceAssistant() {
                 </button>
               </>
             ) : (
-              <button type="button" onClick={start} disabled={status === "connecting"} className="btn-gold w-full">
+              <button type="button" onClick={start} disabled={status === "connecting"} className="btn-brand w-full">
                 <MicIcon className="h-5 w-5" />
                 {status === "connecting" ? "מתחבר…" : status === "error" ? "ניסיון נוסף" : "התחלת שיחה"}
               </button>

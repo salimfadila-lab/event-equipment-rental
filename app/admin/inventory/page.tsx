@@ -38,7 +38,7 @@ export default async function InventoryPage({ searchParams }: { searchParams: Pr
           <span className="label">סיום השכרה</span>
           <input type="date" name="to" defaultValue={to} className="field" />
         </label>
-        <button className="btn-gold min-h-10 text-sm">הצגה</button>
+        <button className="btn-brand min-h-10 text-sm">הצגה</button>
         <p className="text-xs text-muted">
           הזמינות מחושבת לתקופה {formatDateHe(addDays(from, -1))} – {formatDateHe(addDays(to, 1))} (כולל יום חסימה לפני ואחרי)
         </p>
@@ -63,7 +63,7 @@ export default async function InventoryPage({ searchParams }: { searchParams: Pr
               return (
                 <tr key={v.id} className="align-top">
                   <td className="p-2">
-                    <Link href={`/admin/products/${v.productId}`} className="font-medium hover:text-gold-deep">
+                    <Link href={`/admin/products/${v.productId}`} className="font-medium hover:text-brand-deep">
                       {v.productName}
                     </Link>
                     {v.label && <span className="block text-xs text-muted">{v.label}</span>}
@@ -80,7 +80,7 @@ export default async function InventoryPage({ searchParams }: { searchParams: Pr
                       <ul className="space-y-0.5">
                         {orders.slice(0, 4).map((o, i) => (
                           <li key={i}>
-                            <Link href={`/admin/orders/${o.order!.id}`} className="text-gold-deep">
+                            <Link href={`/admin/orders/${o.order!.id}`} className="text-brand-deep">
                               #{o.order!.order_number}
                             </Link>{" "}
                             · {o.qty} · {formatDateHe(o.block_start)}

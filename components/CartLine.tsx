@@ -20,7 +20,7 @@ export function CartLine({ line, days }: { line: QuoteLine; days: number | null 
       <div className="flex min-w-0 flex-1 flex-col gap-2">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
-            <Link href={`/product/${line.productId}`} className="font-semibold leading-tight hover:text-gold-deep">
+            <Link href={`/product/${line.productId}`} className="font-semibold leading-tight hover:text-brand-deep">
               {line.name}
             </Link>
             {line.variant && <p className="text-sm text-muted">{line.variant}</p>}
@@ -73,7 +73,7 @@ export function CartLine({ line, days }: { line: QuoteLine; days: number | null 
           <div className="flex flex-wrap items-center gap-2">
             <AvailabilityBadge available={line.available} wanted={line.qty} />
             {line.available > 0 && (
-              <button type="button" className="text-xs font-semibold text-gold-deep underline underline-offset-2" onClick={() => set(line.available!)}>
+              <button type="button" className="text-xs font-semibold text-brand-deep underline underline-offset-2" onClick={() => set(line.available!)}>
                 עדכון ל-{line.available}
               </button>
             )}

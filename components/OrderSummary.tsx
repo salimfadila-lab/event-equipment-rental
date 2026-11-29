@@ -31,7 +31,7 @@ export function OrderSummary({ lines, total, days }: { lines: SummaryLine[]; tot
           </li>
         ))}
       </ul>
-      <dl className="space-y-1.5 border-t border-gold/30 bg-gradient-to-l from-gold-tint/40 to-surface-low px-4 py-3 text-sm">
+      <dl className="space-y-1.5 border-t border-brand/30 bg-gradient-to-l from-brand-tint/40 to-surface-low px-4 py-3 text-sm">
         <div className="flex justify-between text-ink-soft">
           <dt>ימי השכרה לחיוב</dt>
           <dd>{days}</dd>
@@ -42,7 +42,7 @@ export function OrderSummary({ lines, total, days }: { lines: SummaryLine[]; tot
         </div>
         <div className="flex items-baseline justify-between pt-1.5">
           <dt className="font-semibold">סה״כ לתשלום</dt>
-          <dd className="font-display text-2xl font-bold text-gold-deep">{formatILS(total)}</dd>
+          <dd className="font-display text-2xl font-bold text-brand-deep">{formatILS(total)}</dd>
         </div>
         <p className="text-end text-xs text-muted">כולל מע״מ</p>
       </dl>

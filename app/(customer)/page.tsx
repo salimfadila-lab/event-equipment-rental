@@ -26,16 +26,16 @@ export default async function HomePage() {
 
       {/* hero */}
       <section className="relative overflow-hidden">
-        <div className="pointer-events-none absolute -top-40 start-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(217,171,82,0.28),transparent)] rtl:translate-x-1/2" />
+        <div className="pointer-events-none absolute -top-40 start-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(96, 150, 250,0.28),transparent)] rtl:translate-x-1/2" />
         <Container className="relative grid items-center gap-8 pb-10 pt-6 md:grid-cols-[1.1fr_1fr] md:gap-12 md:pb-16 md:pt-14">
           <div className="animate-rise">
-            <span className="chip bg-gold-tint px-3 py-1.5 text-gold-deep">
+            <span className="chip bg-brand-tint px-3 py-1.5 text-brand-deep">
               <SparkIcon className="h-4 w-4" /> השכרת ציוד פרימיום לאירועים
             </span>
             <h1 className="mt-4 font-display text-[2.6rem] font-bold leading-[1.1] md:text-6xl">
               כל הציוד לאירוע שלכם,
               <br />
-              <span className="bg-gradient-to-l from-gold-deep to-gold-bright bg-clip-text text-transparent">עד מקום האירוע.</span>
+              <span className="bg-gradient-to-l from-brand-deep to-brand bg-clip-text text-transparent">עד מקום האירוע.</span>
             </h1>
             <p className="mt-4 max-w-md text-lg text-ink-soft">
               כיסאות, שולחנות, דשא, מפות וקשתות — בוחרים אונליין, ואנחנו מביאים, פורקים ואוספים בסיום.
@@ -43,16 +43,16 @@ export default async function HomePage() {
             <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-soft">
               {["הובלה ואיסוף כלולים", "זמינות בזמן אמת", "עד 12 תשלומים"].map((t) => (
                 <li key={t} className="flex items-center gap-1.5">
-                  <CheckIcon className="h-4 w-4 text-gold" /> {t}
+                  <CheckIcon className="h-4 w-4 text-brand" /> {t}
                 </li>
               ))}
             </ul>
           </div>
 
           <div className="card relative overflow-hidden p-5 shadow-[var(--shadow-lift)] md:p-7 animate-rise [animation-delay:80ms]">
-            <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-l from-gold-deep via-gold-bright to-gold-soft" />
+            <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-l from-brand-deep via-brand-bright to-brand-soft" />
             <div className="mb-5 flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-dark text-gold-bright">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-dark text-brand-bright">
                 <CalendarIcon />
               </span>
               <div className="flex-1">
@@ -74,7 +74,7 @@ export default async function HomePage() {
           eyebrow="הקטלוג שלנו"
           title="מה תרצו להזמין?"
           action={
-            <Link href="/catalog" className="flex items-center gap-1 text-sm font-medium text-gold-deep hover:underline">
+            <Link href="/catalog" className="flex items-center gap-1 text-sm font-medium text-brand-deep hover:underline">
               לכל הקטלוג <ArrowLeft className="h-4 w-4" />
             </Link>
           }
@@ -95,7 +95,7 @@ export default async function HomePage() {
               )}
               <div className="flex items-center justify-between gap-2 p-3 md:p-4">
                 <p className="font-display text-lg font-bold md:text-xl">{c.name}</p>
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-surface-mid text-gold-deep transition group-hover:bg-gold group-hover:text-white">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-surface-mid text-brand-deep transition group-hover:bg-brand group-hover:text-white">
                   <ArrowLeft className="h-4 w-4" />
                 </span>
               </div>
@@ -110,7 +110,7 @@ export default async function HomePage() {
         <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map(({ Icon, t, s }, i) => (
             <li key={t} className="card flex items-start gap-3 p-4">
-              <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gold-tint text-gold-deep">
+              <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-tint text-brand-deep">
                 <Icon />
                 <span className="absolute -top-1.5 -start-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-dark text-[10px] font-bold text-white">
                   {i + 1}
@@ -128,17 +128,17 @@ export default async function HomePage() {
       {/* service band */}
       <Container className="pt-14">
         <div className="relative overflow-hidden rounded-[var(--radius-card)] bg-dark p-6 text-white md:p-10">
-          <div className="pointer-events-none absolute -bottom-24 -start-24 h-72 w-72 rounded-full bg-gold/25 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-24 -start-24 h-72 w-72 rounded-full bg-brand/25 blur-3xl" />
           <div className="relative flex flex-col gap-6 md:flex-row md:items-center">
-            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-gold-bright to-gold-deep">
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-bright to-brand-deep">
               <TruckIcon className="h-7 w-7" />
             </span>
             <div className="flex-1">
-              <p className="eyebrow text-gold-bright">שירות מלא</p>
+              <p className="eyebrow text-brand-bright">שירות מלא</p>
               <p className="mt-1 font-display text-2xl font-bold md:text-3xl">משאית ייעודית עד מקום האירוע</p>
               <p className="mt-2 max-w-xl text-white/70">אנחנו מביאים, פורקים ואוספים בתום תקופת ההשכרה. המחיר שאתם רואים הוא המחיר הסופי — כולל הובלה, איסוף ומע״מ.</p>
             </div>
-            <Link href="/catalog" className="btn-gold shrink-0">
+            <Link href="/catalog" className="btn-brand shrink-0">
               להתחלת הזמנה <ArrowLeft />
             </Link>
           </div>

@@ -13,7 +13,7 @@ const links = [
 export function Logo({ compact }: { compact?: boolean }) {
   return (
     <Link href="/" className="flex items-center gap-2.5" aria-label="לדף הבית">
-      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-gold-bright to-gold-deep text-white shadow-[var(--shadow-gold)]">
+      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-brand-bright to-brand-deep text-white shadow-[var(--shadow-brand)]">
         <SparkIcon className="h-5 w-5" />
       </span>
       {!compact && (
@@ -54,7 +54,7 @@ export function SiteHeader({ cartCount, signedIn }: { cartCount: number; signedI
             <BagIcon className="h-4 w-4" />
             סל ההזמנה
             {cartCount > 0 && (
-              <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-gold px-1 text-[11px] font-bold">{cartCount}</span>
+              <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-brand px-1 text-[11px] font-bold">{cartCount}</span>
             )}
           </Link>
         </div>
@@ -70,7 +70,7 @@ export function MobileTopBar({ cartCount }: { cartCount: number }) {
       <Link href="/cart" className="relative rounded-full p-2.5 text-ink hover:bg-surface-mid" aria-label={`סל, ${cartCount} פריטים`}>
         <BagIcon className="h-6 w-6" />
         {cartCount > 0 && (
-          <span className="absolute -top-0.5 -start-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-gold px-1 text-[11px] font-bold text-white">
+          <span className="absolute -top-0.5 -start-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand px-1 text-[11px] font-bold text-white">
             {cartCount}
           </span>
         )}

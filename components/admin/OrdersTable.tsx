@@ -22,7 +22,7 @@ export function OrdersTable({ orders }: { orders: AdminOrder[] }) {
         {orders.map((o) => (
           <tr key={o.id} className="hover:bg-surface-low">
             <td className="p-2">
-              <Link href={`/admin/orders/${o.id}`} className="font-semibold text-gold-deep">
+              <Link href={`/admin/orders/${o.id}`} className="font-semibold text-brand-deep">
                 #{o.order_number}
               </Link>
             </td>

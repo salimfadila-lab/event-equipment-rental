@@ -18,11 +18,11 @@ export default async function CartPage() {
   const units = quote.lines.reduce((s, l) => s + l.qty, 0);
 
   const cta = canCheckout ? (
-    <Link href="/checkout" className="btn-gold w-full text-base">
+    <Link href="/checkout" className="btn-brand w-full text-base">
       להמשך הזמנה <ArrowLeft />
     </Link>
   ) : (
-    <span className="btn-gold pointer-events-none w-full opacity-50" aria-disabled>
+    <span className="btn-brand pointer-events-none w-full opacity-50" aria-disabled>
       {blocker}
     </span>
   );
@@ -37,7 +37,7 @@ export default async function CartPage() {
           title="הסל עדיין ריק"
           text="בחרו ציוד מהקטלוג — המחיר והזמינות יחושבו לפי תאריכי האירוע"
           action={
-            <Link href="/catalog" className="btn-gold">
+            <Link href="/catalog" className="btn-brand">
               לקטלוג הציוד <ArrowLeft />
             </Link>
           }
@@ -73,7 +73,7 @@ export default async function CartPage() {
                     <dd className="text-ok">כלול</dd>
                   </div>
                 </dl>
-                <div className="gold-rule" />
+                <div className="brand-rule" />
                 <div className="flex items-baseline justify-between">
                   <span className="font-semibold">סה״כ</span>
                   <span className="font-display text-3xl font-bold">{quote.days ? formatILS(quote.total) : "—"}</span>
@@ -81,7 +81,7 @@ export default async function CartPage() {
                 <p className="-mt-2 text-xs text-muted">כולל מע״מ</p>
                 {cta}
                 <p className="flex items-center gap-2 text-xs text-muted">
-                  <TruckIcon className="h-4 w-4 text-gold" /> המלאי נשמר עבורכם בשלב התשלום
+                  <TruckIcon className="h-4 w-4 text-brand" /> המלאי נשמר עבורכם בשלב התשלום
                 </p>
               </div>
             </aside>

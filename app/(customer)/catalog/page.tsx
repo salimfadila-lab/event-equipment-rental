@@ -20,7 +20,7 @@ export default async function CatalogPage() {
               <Link href={`/catalog/${c.slug}`} className="card card-hover group flex items-center gap-4 overflow-hidden p-2 pe-4">
                 <ProductImage src={c.image_url} alt={c.name} kind={c.slug} className="h-20 w-24 shrink-0 rounded-xl" />
                 <span className="flex-1 font-display text-xl font-bold">{c.name}</span>
-                <ArrowLeft className="h-5 w-5 text-gold transition group-hover:-translate-x-1" />
+                <ArrowLeft className="h-5 w-5 text-brand transition group-hover:-translate-x-1" />
               </Link>
             </li>
           ))}

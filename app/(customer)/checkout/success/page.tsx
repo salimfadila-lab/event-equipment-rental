@@ -35,7 +35,7 @@ export default async function SuccessPage({ searchParams }: { searchParams: Prom
         </div>
         <p className="text-xs text-muted">ניצור קשר לתיאום שעת האספקה והאיסוף.</p>
         <div className="grid gap-2">
-          <Link href={`/account/orders/${order.id}`} className="btn-gold">
+          <Link href={`/account/orders/${order.id}`} className="btn-brand">
             לפרטי ההזמנה
           </Link>
           <Link href="/" className="btn-ghost">
