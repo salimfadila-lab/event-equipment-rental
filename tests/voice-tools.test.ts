@@ -10,6 +10,7 @@ let tools: typeof import("@/lib/voice/catalog-tools");
 beforeAll(async () => {
   delete process.env.NEXT_PUBLIC_SUPABASE_URL;
   delete process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  delete process.env.DATABASE_URL;
   tools = await import("@/lib/voice/catalog-tools");
 });
 

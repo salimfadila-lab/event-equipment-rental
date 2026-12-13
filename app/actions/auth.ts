@@ -2,7 +2,8 @@
 
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { createClient } from "@/lib/supabase/server";
+import { auth, getUser } from "@/lib/auth/server";
+import { createClient, ensureProfile } from "@/lib/supabase/server";
 import { isDemo } from "@/lib/catalog";
 
 const DEMO_MSG = "מצב תצוגה מקדימה: התחברות והרשמה יפעלו לאחר חיבור מסד הנתונים.";
@@ -19,15 +20,12 @@ function safeNext(v: FormDataEntryValue | null) {
 
 export async function login(_prev: AuthState | undefined, form: FormData): Promise<AuthState> {
   if (isDemo()) return { error: DEMO_MSG };
-  const supabase = await createClient();
-  const { error } = await supabase.auth.signInWithPassword({
+  const { error } = await auth().signIn.email({
     email: String(form.get("email") ?? "").trim(),
     password: String(form.get("password") ?? ""),
   });
   if (error) {
-    return {
-      error: error.message.includes("Email not confirmed") ? "יש לאשר את כתובת הדוא״ל מהמייל שנשלח אליכם" : "דוא״ל או סיסמה שגויים",
-    };
+    return { error: error.code === "EMAIL_NOT_VERIFIED" ? "יש לאשר את כתובת הדוא״ל מהמייל שנשלח אליכם" : "דוא״ל או סיסמה שגויים" };
   }
   revalidatePath("/", "layout");
   redirect(safeNext(form.get("next")));
@@ -44,16 +42,14 @@ export async function register(_prev: AuthState | undefined, form: FormData): Pr
   if (password.length < 8) return { error: "הסיסמה חייבת להכיל לפחות 8 תווים" };
   if (isDemo()) return { error: DEMO_MSG };
 
-  const supabase = await createClient();
-  const site = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
-  const { data, error } = await supabase.auth.signUp({
-    email,
-    password,
-    options: { data: { full_name, phone }, emailRedirectTo: `${site}/auth/callback?next=${encodeURIComponent(safeNext(form.get("next")))}` },
-  });
-  if (error) return { error: error.message.includes("registered") ? "כתובת הדוא״ל כבר רשומה" : "ההרשמה נכשלה, נסו שוב" };
+  const { data, error } = await auth().signUp.email({ email, password, name: full_name });
+  if (error || !data?.user) {
+    return { error: error?.code === "USER_ALREADY_EXISTS" || error?.code?.includes("ALREADY_EXISTS") ? "כתובת הדוא״ל כבר רשומה" : "ההרשמה נכשלה, נסו שוב" };
+  }
+  // Neon Auth owns the user; the app's profile row (phone, role) is created right away.
+  await ensureProfile({ id: data.user.id, email: data.user.email, name: full_name }, phone);
 
-  if (!data.session) {
+  if (!data.token) {
     return { message: "נשלח אליכם מייל לאימות הכתובת. לאחר האימות אפשר להתחבר." };
   }
   revalidatePath("/", "layout");
@@ -61,18 +57,15 @@ export async function register(_prev: AuthState | undefined, form: FormData): Pr
 }
 
 export async function logout() {
-  const supabase = await createClient();
-  await supabase.auth.signOut();
+  if (!isDemo()) await auth().signOut();
   revalidatePath("/", "layout");
   redirect("/");
 }
 
 export async function updateProfile(_prev: AuthState | undefined, form: FormData): Promise<AuthState> {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getUser();
   if (!user) return { error: "יש להתחבר" };
+  const supabase = await createClient();
   const { error } = await supabase
     .from("profiles")
     .update({ full_name: String(form.get("full_name") ?? "").trim(), phone: String(form.get("phone") ?? "").trim() })

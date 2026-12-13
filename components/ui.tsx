@@ -113,11 +113,11 @@ export function Alert({ tone = "info", children }: { tone?: "info" | "error" | "
 }
 
 /** Shown while no database is connected: screens use the preview catalog. */
-export function DemoBanner() {
+export function DemoBanner({ liveCatalog = false }: { liveCatalog?: boolean }) {
   return (
     <div className="bg-dark text-center text-xs text-white/85">
       <p className="mx-auto max-w-6xl px-4 py-2">
-        <span className="font-semibold text-brand-bright">מצב תצוגה מקדימה</span> · נתונים לדוגמה בלבד. הזמנה ותשלום יפעלו לאחר חיבור מסד הנתונים.
+        <span className="font-semibold text-brand-bright">מצב תצוגה מקדימה</span> · {liveCatalog ? "הקטלוג והזמינות מגיעים ממסד הנתונים. התחברות, הזמנה ותשלום יפעלו לאחר חיבור מערכת המשתמשים." : "נתונים לדוגמה בלבד. הזמנה ותשלום יפעלו לאחר חיבור מסד הנתונים."}
       </p>
     </div>
   );

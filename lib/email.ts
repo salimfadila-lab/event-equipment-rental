@@ -1,5 +1,5 @@
 import "server-only";
-import { createServiceClient } from "@/lib/supabase/server";
+import { sql } from "@/lib/db";
 import { formatDateHe, formatILS } from "@/lib/pricing";
 
 /**
@@ -7,15 +7,22 @@ import { formatDateHe, formatILS } from "@/lib/pricing";
  * otherwise logs it (development).
  */
 export async function sendOrderConfirmation(orderId: string) {
-  const db = createServiceClient();
-  const { data: order } = await db
-    .from("orders")
-    .select("*, items:order_items(*), customer:profiles(full_name, email)")
-    .eq("id", orderId)
-    .single();
+  const [order] = await sql<{
+    order_number: number; start_date: string; end_date: string; billing_days: number; street: string; house_no: string;
+    city: string; total: number; installments: number; customer: { full_name: string; email: string } | null;
+    items: { item_name: string; qty: number; line_total: number }[];
+  }>(
+    `select o.order_number, o.start_date, o.end_date, o.billing_days, o.street, o.house_no, o.city, o.total, o.installments,
+            json_build_object('full_name', p.full_name, 'email', p.email) as customer,
+            coalesce((select json_agg(json_build_object('item_name', i.item_name, 'qty', i.qty, 'line_total', i.line_total))
+                        from order_items i where i.order_id = o.id), '[]') as items
+       from orders o join profiles p on p.id = o.customer_id
+      where o.id = $1`,
+    [orderId],
+  );
   if (!order?.customer?.email) return;
 
-  const rows = (order.items as { item_name: string; qty: number; line_total: number }[])
+  const rows = order.items
     .map((i) => `<tr><td>${esc(i.item_name)}</td><td>${i.qty}</td><td>${formatILS(Number(i.line_total))}</td></tr>`)
     .join("");
 
