@@ -57,7 +57,7 @@
 ## 🛠️ טכנולוגיות
 
 - **Next.js 15** (App Router, TypeScript, Server Actions)
-- **Supabase**: PostgreSQL, התחברות משתמשים, אחסון תמונות והרשאות ברמת שורה (RLS)
+- **Neon**: מסד נתונים PostgreSQL, התחברות משתמשים (Neon Auth), ממשק Data API שמפעיל את ההרשאות ברמת שורה (RLS), ואחסון תמונות (Neon Object Storage)
 - **Tailwind CSS 4** ופונטים Rubik ו-Frank Ruhl Libre
 - **Vitest** לבדיקות
 - העיצוב נבנה ב-**Google Stitch** (קובץ ייחוס ב-`design/stitch/`)
@@ -77,19 +77,16 @@ npm run dev
 
 ### חיבור מלא
 
-1. צרו פרויקט חינמי ב-[supabase.com](https://supabase.com).
-2. העתיקו את `.env.example` ל-`.env.local` ומלאו את הערכים מ-**Settings → API** ומ-**Settings → Database**.
-3. הריצו ב-**SQL Editor** של Supabase, אחד אחרי השני ולפי הסדר:
-   - שלושת הקבצים בתיקייה `supabase/migrations/`
-   - את הקובץ `supabase/seed.sql` (קטלוג התחלתי)
-4. ב-**Authentication → URL Configuration** הגדירו את ה-Site URL לכתובת האתר, למשל `http://localhost:3000`.
-5. הריצו `npm run dev`, הירשמו דרך האתר, והפכו את עצמכם למנהלים ב-SQL Editor:
+1. התקינו את ה-CLI של Neon (`npm i -g neon`) והריצו `neon deploy`. הפקודה מפעילה את מסד הנתונים, את Neon Auth, את ה-Data API ואת דלי התמונות לפי `neon.ts`, וכותבת את המשתנים ל-`.env.local`.
+2. הוסיפו ל-`.env.local` את `NEON_AUTH_COOKIE_SECRET` (32 תווים אקראיים לפחות) ואת `PAYMENT_MOCK_SECRET` (ראו `.env.example`).
+3. הריצו `npm run db:migrate`. הפקודה מחילה את הסכמה (`neon/compat.sql`, `supabase/migrations/`, `neon/migrations/`) ואת הקטלוג ההתחלתי.
+4. הריצו `npm run dev`, הירשמו דרך האתר, והפכו את עצמכם למנהלים (ב-SQL Editor של Neon):
 
    ```sql
    update profiles set role = 'admin' where email = 'you@example.com';
    ```
 
-6. בממשק הניהול (`/admin`) עדכנו את המחירים האמיתיים, המלאי, גודל גליל הדשא, התמונות ומדיניות הביטולים. הערכים ב-seed הם ערכים זמניים בלבד.
+5. בממשק הניהול (`/admin`) עדכנו את המחירים האמיתיים, המלאי, גודל גליל הדשא, התמונות ומדיניות הביטולים. הערכים ב-seed הם ערכים זמניים בלבד.
 
 > ⚠️ לעולם אל תעלו את `.env.local` לגיטהאב. הקובץ כבר מוחרג ב-`.gitignore`.
 

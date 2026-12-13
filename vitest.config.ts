@@ -11,5 +11,7 @@ export default defineConfig({
   test: {
     include: ["tests/**/*.test.ts"],
     testTimeout: 30000,
+    // @neon/auth imports "next/headers" without an extension; let Vite resolve it.
+    server: { deps: { inline: ["@neon/auth"] } },
   },
 });

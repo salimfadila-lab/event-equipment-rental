@@ -1,11 +1,11 @@
 "use server";
 
-import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getSessionProfile } from "@/lib/supabase/server";
 import type { OrderStatus } from "@/lib/types";
 import { todayIso } from "@/lib/pricing";
+import { hasStorage, uploadPublicImage } from "@/lib/storage";
 
 export interface AdminState {
   error?: string;
@@ -24,15 +24,19 @@ const num = (f: FormData, k: string) => {
   return v === "" ? null : Number(v);
 };
 
-async function uploadImage(supabase: Awaited<ReturnType<typeof requireAdmin>>, file: FormDataEntryValue | null) {
+/** Uploads to Neon Object Storage (lib/storage.ts). Callers have already passed requireAdmin(). */
+async function uploadImage(_supabase: Awaited<ReturnType<typeof requireAdmin>>, file: FormDataEntryValue | null) {
   if (!(file instanceof File) || file.size === 0) return undefined;
   if (!file.type.startsWith("image/")) throw new Error("קובץ התמונה אינו תקין");
   if (file.size > 5 * 1024 * 1024) throw new Error("התמונה גדולה מ-5MB");
-  const ext = file.name.split(".").pop()?.toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
-  const path = `${randomUUID()}.${ext}`;
-  const { error } = await supabase.storage.from("product-images").upload(path, file, { contentType: file.type });
-  if (error) throw new Error("העלאת התמונה נכשלה");
-  return supabase.storage.from("product-images").getPublicUrl(path).data.publicUrl;
+  if (!hasStorage()) throw new Error("אחסון התמונות לא מוגדר (הריצו neon deploy)");
+  try {
+    return await uploadPublicImage(file);
+  } catch (e) {
+    if ((e as Error).message === "UNSUPPORTED_IMAGE_TYPE") throw new Error("סוג התמונה לא נתמך (JPG, PNG, WebP, GIF, AVIF)");
+    console.error("image upload failed", e);
+    throw new Error("העלאת התמונה נכשלה");
+  }
 }
 
 // ---------------- categories ----------------

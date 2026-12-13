@@ -5,6 +5,7 @@ import { Container, EmptyState, OrderStatusChip, PageHeader, PaymentStatusChip }
 import { isDemo } from "@/lib/catalog";
 import { formatDateHe, formatILS, todayIso } from "@/lib/pricing";
 import { createClient } from "@/lib/supabase/server";
+import { getUser } from "@/lib/auth/server";
 import type { Order } from "@/lib/types";
 
 export const metadata = { title: "ההזמנות שלי" };
@@ -44,9 +45,7 @@ export default async function MyOrdersPage() {
     );
   }
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getUser();
   const { data } = await supabase
     .from("orders")
     .select("*")

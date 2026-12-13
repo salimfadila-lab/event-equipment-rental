@@ -3,7 +3,7 @@
 > 🇮🇱 [קרא בעברית](README.md)
 
 Mobile-first Hebrew (RTL) web app for renting event equipment, with an admin panel for the owner.
-Built with **Next.js 15 + Supabase** (Postgres, Auth, Storage). UI style comes from the Stitch project
+Built with **Next.js 16 + Neon** (Postgres, Neon Auth, Data API, Object Storage). UI style comes from the Stitch project
 "השכרת ציוד לאירועים" (design reference in `design/stitch/`).
 
 ## Preview mode
@@ -12,18 +12,15 @@ Without `.env.local`, `npm run dev` runs in **preview mode**: the catalog, produ
 
 ## Setup
 
-1. Create a free project at [supabase.com](https://supabase.com).
-2. Copy `.env.example` to `.env.local` and fill in the values from the project's **Settings → API** and **Settings → Database**.
-3. Apply the database schema, either:
-   - `npx supabase db push --db-url "<SUPABASE_DB_URL>"` and then run `supabase/seed.sql` in the SQL editor, **or**
-   - paste the three files in `supabase/migrations/` (in order) and then `supabase/seed.sql` into the Supabase **SQL editor**.
-4. In Supabase **Authentication → URL configuration**, set the Site URL to your app URL (e.g. `http://localhost:3000`).
-5. `npm install` and then `npm run dev`. The app runs at http://localhost:3000.
-6. Register through the app, then make yourself the admin in the SQL editor:
+1. Install the Neon CLI (`npm i -g neon`) and run `neon deploy`. It provisions Postgres, Neon Auth, the Data API and the `product-images` bucket declared in `neon.ts` and writes their variables to `.env.local`.
+2. Add `NEON_AUTH_COOKIE_SECRET` (32+ random characters) and `PAYMENT_MOCK_SECRET` to `.env.local` (see `.env.example`).
+3. `npm run db:migrate` applies the schema (`neon/compat.sql`, `supabase/migrations/`, `neon/migrations/`) and the seed catalog. It reloads the Data API schema cache when done.
+4. `npm install` and then `npm run dev`. The app runs at http://localhost:3000.
+5. Register through the app, then make yourself the admin in the Neon SQL editor:
    ```sql
    update profiles set role = 'admin' where email = 'you@example.com';
    ```
-7. In the admin panel (`/admin`), set the real prices, stock, grass roll size, images and cancellation policy. Seed values are placeholders.
+6. In the admin panel (`/admin`), set the real prices, stock, grass roll size, images and cancellation policy. Seed values are placeholders.
 
 ## Tests
 
@@ -33,7 +30,7 @@ npm run lint      # TypeScript type-check
 npm run build
 ```
 
-The DB integration tests in `tests/db/` create their own test category, product and users in your Supabase project and delete them afterwards.
+The DB integration tests in `tests/db/` create their own test category, product and users (real Neon Auth sign-ups) on your Neon branch and delete them afterwards.
 
 ## Business rules (implemented in `supabase/migrations/*_functions.sql`)
 

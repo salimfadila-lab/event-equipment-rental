@@ -1,40 +1,42 @@
 import "server-only";
-import { createServerClient } from "@supabase/ssr";
-import { createClient as createAdminClientRaw } from "@supabase/supabase-js";
-import { cookies } from "next/headers";
+import { PostgrestClient } from "@supabase/postgrest-js";
+import { getAccessToken, getUser } from "@/lib/auth/server";
+import { sql } from "@/lib/db";
 
-/** Supabase client bound to the current user's session (RLS applies). */
+// The app's data queries keep the Supabase query-builder API (`.from()`, `.rpc()`), but now go to the
+// Neon Data API (PostgREST) on the same Neon branch. Requests carry the signed-in user's Neon Auth JWT,
+// so the row-level-security policies (auth.uid()) apply exactly as they did on Supabase.
+
+/** Data API client bound to the current user's session (RLS applies). */
 export async function createClient() {
-  const cookieStore = await cookies();
-  return createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
-    cookies: {
-      getAll: () => cookieStore.getAll(),
-      setAll: (toSet) => {
-        try {
-          toSet.forEach(({ name, value, options }) => cookieStore.set(name, value, options));
-        } catch {
-          // called from a Server Component — middleware refreshes the session instead
-        }
-      },
-    },
+  const token = await getAccessToken();
+  return new PostgrestClient(process.env.NEON_DATA_API_URL!, {
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
   });
 }
 
-/** Service-role client. Server only — bypasses RLS. Used for payment confirmation. */
-export function createServiceClient() {
-  return createAdminClientRaw(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
-    auth: { persistSession: false, autoRefreshToken: false },
-  });
+export type DataClient = Awaited<ReturnType<typeof createClient>>;
+
+/**
+ * Profile row for a Neon Auth user, created on first use. Runs as the database owner (server only),
+ * keyed by the id from the verified session, never from user input.
+ */
+export async function ensureProfile(user: { id: string; email: string; name: string }, phone?: string): Promise<Profile | null> {
+  const [profile] = await sql<Profile>(
+    `insert into profiles(id, full_name, phone, email) values ($1, $2, coalesce($3, ''), $4)
+     on conflict (id) do update set phone = case when $3 is null or profiles.phone <> '' then profiles.phone else $3 end
+     returning id, full_name, phone, email, role`,
+    [user.id, user.name ?? "", phone ?? null, user.email ?? ""],
+  );
+  return profile ?? null;
 }
 
 export async function getSessionProfile() {
+  const user = await getUser();
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
   if (!user) return { supabase, user: null, profile: null };
-  const { data: profile } = await supabase.from("profiles").select("*").eq("id", user.id).single();
-  return { supabase, user, profile: profile as Profile | null };
+  const profile = await ensureProfile(user);
+  return { supabase, user, profile };
 }
 
 export interface Profile {

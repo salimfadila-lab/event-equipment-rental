@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getPaymentProvider } from "@/lib/payments/provider";
-import { createServiceClient } from "@/lib/supabase/server";
+import { sql } from "@/lib/db";
 import { readCart, writeCart } from "@/lib/cart";
 import { sendOrderConfirmation } from "@/lib/email";
 
@@ -14,25 +14,26 @@ export async function GET(req: NextRequest) {
   const base = req.nextUrl.origin;
   if (!result) return NextResponse.redirect(`${base}/checkout/failed?reason=invalid`);
 
-  const db = createServiceClient();
-
+  // Payment state changes run server-side as the database owner (formerly the Supabase service role).
   if (!result.success) {
-    await db.rpc("fail_payment", {
-      p_order_id: result.orderId,
-      p_provider: provider.name,
-      p_txn_id: result.txnId,
-      p_raw: result.raw,
-    });
+    await sql("select fail_payment($1, $2, $3, $4)", [result.orderId, provider.name, result.txnId, JSON.stringify(result.raw)]);
     return NextResponse.redirect(`${base}/checkout/failed?order=${result.orderId}`);
   }
 
-  const { data: confirmed, error } = await db.rpc("confirm_payment", {
-    p_order_id: result.orderId,
-    p_provider: provider.name,
-    p_txn_id: result.txnId,
-    p_amount: result.amount,
-    p_raw: result.raw,
-  });
+  let confirmed = false;
+  let error: Error | null = null;
+  try {
+    const [row] = await sql<{ ok: boolean }>("select confirm_payment($1, $2, $3, $4, $5) as ok", [
+      result.orderId,
+      provider.name,
+      result.txnId,
+      result.amount,
+      JSON.stringify(result.raw),
+    ]);
+    confirmed = Boolean(row?.ok);
+  } catch (e) {
+    error = e as Error;
+  }
 
   if (error || !confirmed) {
     const reason = error?.message.includes("AMOUNT_MISMATCH") ? "amount" : "stock";
